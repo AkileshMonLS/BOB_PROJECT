@@ -119,7 +119,6 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: 16,
-        paddingTop: (StatusBar.currentHeight || 0)
     },
     mapFlex: {
         margin: 20,

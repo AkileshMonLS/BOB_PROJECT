@@ -13,7 +13,7 @@ import { Row } from '@app/components/row';
 import formatRelative from 'date-fns/formatRelative';
 import subDays from 'date-fns/subDays';
 import ApiCaller from '@app/services/api/general';
-import { TextInput, TouchableOpacity } from 'react-native';
+import { StatusBar, TextInput, TouchableOpacity } from 'react-native';
 import { appColors } from '@app/constants/colors';
 import { styles } from './style';
 
@@ -94,6 +94,7 @@ export const WorkList: NavioScreen<Props> = observer(() => {
 
   return (
     <View flex bg-bgColor>
+      <StatusBar backgroundColor={'#fff'} />
       <View style={[styles.searchBoxWrp]}>
         <View style={[styles.searchBox]}>
           <Image
