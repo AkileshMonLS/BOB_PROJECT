@@ -33,11 +33,13 @@ export const HomePage: NavioScreen = observer(() => {
     };
 
     const FirstRoute = () => (
-        <WorkList/>
+        <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center' }} >
+            <Text>Map</Text>
+        </View>
     );
 
     const SecondRoute = () => (
-        <View style={{ flex: 1, backgroundColor: '#673ab7' }} />
+        <WorkList />
     );
 
     const renderScene = SceneMap({
@@ -47,31 +49,47 @@ export const HomePage: NavioScreen = observer(() => {
 
     const layout = useWindowDimensions();
 
-    const [index, setIndex] = React.useState(0);
+    const [index, setIndex] = React.useState(1);
     const [routes] = React.useState([
-        { key: 'first', title: 'First' },
-        { key: 'second', title: 'Second' },
+        { key: 'first', title: t.do('map') },
+        { key: 'second', title: t.do('list') },
     ]);
 
     const renderTabBar = (props: any) => {
         return (
             <TabBar  {...props}
                 indicatorStyle={{ display: 'none' }}
-                indicatorContainerStyle={{backgroundColor: 'green', borderRadius: 25}}
-                style={{borderWidth: 5, borderColor: 'green', borderRadius: 25}}
+                indicatorContainerStyle={{ backgroundColor: '#fff' }}
+                style={{
+                    borderRadius: 50,
+                    borderWidth: 1,
+                    borderColor: '#55986C',
+                    overflow: 'hidden',
+                    shadowColor: 'transparent',                   
+                }}
                 renderTabBarItem={(props) => {
-                    const { route, onPress, navigationState } = props;
-
+                    const { route, onPress, navigationState } = props;                    
                     // Determine if the tab is focused
                     const focused = navigationState.index === navigationState.routes.findIndex(r => r.key === route.key);
                     return <TouchableOpacity
                         style={{
-                            padding: 20,
-                            width: wp(50),
-                            borderRadius: 25,
-                            backgroundColor: focused ? 'green' : '#fff'
+                            padding: 5,
+                            width: wp(49),
+                            borderRadius: 50,
+                            overflow: 'visible',
+                            backgroundColor: focused ? '#55986C' : '#fff'
                         }} onPress={onPress}>
-                        <Text style={{ color: focused ? 'blue' : 'black' }}>{route.title}</Text>
+                        <Text style={{
+                            color: focused ? '#FFF' : '#55986C',
+                            fontSize: hp(1.5),
+                            lineHeight: 25,
+                            paddingTop: 5,
+                            paddingBottom: 5,
+                            width: wp(43.7),
+                            fontWeight: '700',
+                            textAlign: 'center',
+                            textTransform: 'uppercase',
+                        }}>{route.title}</Text>
                     </TouchableOpacity>
                 }}
             />
@@ -81,14 +99,14 @@ export const HomePage: NavioScreen = observer(() => {
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={'#fff'} />
-            {/* <TabView
+            <TabView
                 navigationState={{ index, routes }}
                 renderScene={renderScene}
                 onIndexChange={setIndex}
                 initialLayout={{ width: layout.width }}
                 renderTabBar={renderTabBar}
-            /> */}
-            <Text>HOME </Text>
+            />
+
         </SafeAreaView>
     );
 });
@@ -97,21 +115,18 @@ export const HomePage: NavioScreen = observer(() => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        width: wp(100),
         flexDirection: 'column',
         justifyContent: 'space-between',
+        padding: 16,
+        paddingTop: (StatusBar.currentHeight || 0)
     },
     mapFlex: {
         margin: 20,
         justifyContent: 'center',
         alignItems: 'center',
     },
-    tabsContainer: {
-        height: 33,
-        width: '100%',
-        borderRadius: 25,
-        borderWidth: 1,
-        borderColor: '#55986C',
-    },
+
     tabStyle: {
         borderWidth: 0,
         borderColor: 'transparent',

@@ -6,4 +6,5 @@ export const appColors = {
     black: '#000000',
     black1C: '#1C1C1C',
     errorTxt: '#ff6a6a',
+    sliderFill: 'linear-gradient(90deg, #55986C 0%, #39BA65 100%)',
 }

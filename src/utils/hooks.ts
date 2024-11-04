@@ -14,14 +14,15 @@ export const useAppearance = () => {
   const {ui} = stores;
   const {t} = services;
 
-  const [appearance, setAppearance] = useState(ui.appearance);
+  const [appearance, setAppearance] = useState('light');
+  // const [appearance, setAppearance] = useState(ui.appearance);
   const [lang, setLang] = useState(ui.language);
 
   reaction(
     () => ui.appearance,
     appearance => {
       configureDesignSystem();
-      setAppearance(appearance);
+      setAppearance('light');
     },
   );
   reaction(

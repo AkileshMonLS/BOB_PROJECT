@@ -146,12 +146,12 @@ class ApiCaller {
      * Gets the list of data
      * @returns Object
      */
-    getCustomList = async (url = '', filter = { limit: 10000, page: 1, query: '' }) => {
+    getCustomList = async (url = '', filter = { limit: 10000, page: 1, query: '' }, body={}) => {
         const { limit = 10000, page = 1, query = '' } = filter;
         const queryParams = `limit=${limit}&page=${page}&${query}`
         try {
             // const result = await this.axiosInstance.get(`/${this.route}`);
-            const result = await this.axiosInstance.get(`/${this.route}${url}?${queryParams}`);
+            const result = await this.axiosInstance.get(`/${this.route}${url}?${queryParams}`, {data: body});
             const data = result.data || { results: [] };
             return data;
         } catch (e) {

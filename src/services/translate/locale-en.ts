@@ -11,5 +11,7 @@ export default {
     proceed: "Proceed",
     cancel: "Cancel",
     please_enter_otp: "Please enter the OTP you received via SMS",
+    map: "Map",
+    list: "List",
 
 }
