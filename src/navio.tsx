@@ -34,7 +34,7 @@ export const navio = Navio.build({
   },
   stacks: {
     AuthStack: {
-      screens: ['Welcome','AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile'],
+      screens: ['Welcome','AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage'],
       navigatorProps: {
         screenOptions: {
           headerShown: false,
