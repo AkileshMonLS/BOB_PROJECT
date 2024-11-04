@@ -13,7 +13,7 @@ import { Row } from '@app/components/row';
 import formatRelative from 'date-fns/formatRelative';
 import subDays from 'date-fns/subDays';
 import ApiCaller from '@app/services/api/general';
-import { StatusBar, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, StatusBar, TextInput, TouchableOpacity } from 'react-native';
 import { appColors } from '@app/constants/colors';
 import { styles } from './style';
 
@@ -113,7 +113,7 @@ export const WorkList: NavioScreen<Props> = observer(() => {
           />
         </View>
         <View style={[styles.filterBox]}>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+          <TouchableOpacity onPress={() => Alert.alert('Filter')}>
             <Image
               style={{ height: 35, width: 35, borderRadius: 8 }}
               source={require('../../../assets/images/filter.png')}

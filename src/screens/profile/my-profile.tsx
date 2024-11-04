@@ -8,7 +8,7 @@ import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
 import { styles } from './style';
 import { appColors } from '@app/constants/colors';
-import { hp } from '@app/constants/app-height-width';
+import { hp, wp } from '@app/constants/app-height-width';
 
 export type Params = {
   type?: 'push' | 'show';
@@ -37,10 +37,10 @@ export const MyProfile: NavioScreen = observer(() => {
 
   return (   
 
-    <KeyboardAvoidingView
+    <SafeAreaView
       style={[styles.container, { paddingLeft: 0, paddingRight: 0, paddingTop: 0 }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'} // Adjust behavior based on platform
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0} // Adjust offset for iOS
+      // behavior={Platform.OS === 'ios' ? 'padding' : 'height'} // Adjust behavior based on platform
+      // keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0} // Adjust offset for iOS
     >
       <View style={{height: hp(25) }}>
         <Image
@@ -53,7 +53,7 @@ export const MyProfile: NavioScreen = observer(() => {
         />
 
       </View>
-      <SafeAreaView style={[styles.container, { paddingTop: 0 }]}>
+      <View style={[styles.container, { paddingTop: 0 }]}>
 
         <View>
           <View style={[styles.profileBannerWrp, { marginTop: hp(-13.5) }]}>
@@ -104,23 +104,24 @@ export const MyProfile: NavioScreen = observer(() => {
         <View style={styles.authButtonWrp}>
           <Button label={t.do('cancel')}
             onPress={() => navio.push('Welcome')}
-            labelStyle={{ color: appColors.primary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
-            style={{ borderColor: appColors.primary, borderWidth: 1 }}
+            style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
             backgroundColor={appColors.secondary}
           />
           <Button label={t.do('proceed')}
             onPress={()=>navio.stacks.setRoot('HomeStack')}
-            labelStyle={{ color: appColors.secondary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
+            style={{ height: hp(4) }}
             backgroundColor={appColors.primary}
           />
 
         </View>
-      </SafeAreaView>
-    </KeyboardAvoidingView >
+      </View>
+    </SafeAreaView >
 
   );
 });

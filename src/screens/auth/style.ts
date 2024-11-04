@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
         paddingTop: (StatusBar.currentHeight || 0)
     },
     title: {
-        fontSize: 20,
+        fontSize: wp(4),
         marginBottom: 24,
         fontWeight: '500',
         textAlign: 'center',
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     input: {
         borderBottomColor: appColors.lightGray,  // Color of the bottom border
         borderBottomWidth: 1,       // Width of the bottom border
-        fontSize: 16,
+        fontSize: wp(3),
         fontWeight: '500',
         paddingBottom: 15,
         paddingTop: 15,
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
         paddingTop: 25,
         paddingBottom: 25,
-        fontSize: 12,
+        fontSize: wp(3),
         fontWeight: '400',
         textTransform: 'uppercase',
     },
@@ -55,14 +55,14 @@ export const styles = StyleSheet.create({
         color: appColors.deepGrey,
         fontWeight: '500',
         textTransform: 'uppercase', 
-        fontSize: 16,
+        fontSize: wp(3.5),
     },
     infoText: {
         color: appColors.black1C,
         textAlign: 'center',
         paddingTop: 20,
         paddingBottom: 25,
-        fontSize: 12,
+        fontSize: wp(3),
         fontWeight: '500',
         textTransform: 'none',
     }

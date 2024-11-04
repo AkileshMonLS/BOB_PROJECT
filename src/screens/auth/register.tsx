@@ -66,7 +66,6 @@ export const AuthRegister: NavioScreen = observer(() => {
         setPasswordError('Password must be at least 6 characters');
       } else {
         setPasswordError('');
-        onSubmit();
       }
     }
   };

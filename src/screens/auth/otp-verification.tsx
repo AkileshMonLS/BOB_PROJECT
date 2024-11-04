@@ -13,6 +13,7 @@ import { OTPInput } from '@app/components/inputs/otp';
 import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
+import { wp, hp } from '@app/constants/app-height-width';
 
 
 
@@ -105,17 +106,18 @@ export const VerifyOTP: NavioScreen = observer(() => {
         <View style={styles.authButtonWrp}>
         <Button label={t.do('cancel')}
             onPress={() => navio.push('Welcome')}
-            labelStyle={{ color: appColors.primary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
-            style={{ borderColor: appColors.primary, borderWidth: 1 }}
+            style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
             backgroundColor={appColors.secondary}
           />
           <Button label={t.do('proceed')}
             disabled={otp.length < 4}
             onPress={onSubmit}
-            labelStyle={{ color: appColors.secondary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
+            style={{ height: hp(4) }}
             avoidMinWidth
             backgroundColor={appColors.primary}
           />

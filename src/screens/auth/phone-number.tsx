@@ -13,6 +13,7 @@ import { appColors } from '@app/constants/colors';
 import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
+import { hp, wp } from '@app/constants/app-height-width';
 
 
 
@@ -57,7 +58,7 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
 
       apiCaller.patchData('', postData)
         .then((data) => {
-          if (data.success) {           
+          if (data.success) {
             navio.push('VerifyOTP', { type: 'push' });
           } else {
             setPhoneNumberError(data.message || "Something went wrong!.");
@@ -99,7 +100,7 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
     >
       <SafeAreaView style={styles.container}>
         <View>
-        <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Requesting OTP...' />
+          <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Requesting OTP...' />
           <Text style={styles.title}>{t.do('register')}</Text>
 
           <TextInput
@@ -123,17 +124,18 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
         <View style={styles.authButtonWrp}>
           <Button label={t.do('cancel')}
             onPress={() => navio.push('Welcome')}
-            labelStyle={{ color: appColors.primary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
-            style={{ borderColor: appColors.primary, borderWidth: 1 }}
+            style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
             backgroundColor={appColors.secondary}
           />
           <Button label={t.do('proceed')}
             disabled={phoneNumber.length < 5}
             onPress={onSubmit}
-            labelStyle={{ color: appColors.secondary, fontWeight: 700 }}
+            labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
+            style={{ height: hp(4) }}
             avoidMinWidth
             backgroundColor={appColors.primary}
           />
