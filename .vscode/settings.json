@@ -3,6 +3,7 @@
         "bounceable",
         "inited",
         "Ionicons",
-        "Navio"
+        "Navio",
+        "Persistable"
     ]
 }

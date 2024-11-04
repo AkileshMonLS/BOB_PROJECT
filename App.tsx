@@ -19,6 +19,7 @@ import {initServices} from '@app/services';
 import {AppProvider} from '@app/utils/providers';
 import {useAppearance} from '@app/utils/hooks';
 import { SplashScreen } from '@app/components/splash-screen';
+import Toast from 'react-native-toast-message';
 
 LogBox.ignoreLogs([
   'Require',
@@ -69,7 +70,10 @@ export default (): JSX.Element => {
           // [Tip]
           // You can use `root` to change the root of the app depending on global state changes.
           root={isLoggedIn ? 'tabs.AppTabs' : 'stacks.AuthStack'}
+          // root={isLoggedIn ? 'tabs.AppTabs' : 'stacks.HomeStack'}
         />
+        <Toast />
+
       </AppProvider>
     </GestureHandlerRootView>
   );

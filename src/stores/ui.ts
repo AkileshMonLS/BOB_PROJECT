@@ -15,7 +15,7 @@ export class UIStore implements IStore {
   }
 
   // Language
-  language: Language = 'system';
+  language: Language = 'de';
   get languageStr() {
     return languageToUI[this.language];
   }

@@ -1,10 +1,16 @@
-import {makeAutoObservable} from 'mobx';
-import {hydrateStore, makePersistable} from 'mobx-persist-store';
+import { makeAutoObservable } from 'mobx';
+import { hydrateStore, makePersistable } from 'mobx-persist-store';
 
 type AuthState = 'logged-in' | 'logged-out';
 export class AuthStore implements IStore {
   state: AuthState = 'logged-out';
   email = '';
+  token = '';
+  language = '';
+  firstName = '';
+  lastName = '';
+  status = '';
+  isVerified = false;
 
   // getters
   get stateStr() {
@@ -16,6 +22,12 @@ export class AuthStore implements IStore {
     this.setMany({
       state: 'logged-out',
       email: '',
+      token: "",
+      language: "",
+      firstName: "",
+      lastName: "",
+      status: "",
+      isVerified: false
     });
   }
 
@@ -24,7 +36,7 @@ export class AuthStore implements IStore {
 
     makePersistable(this, {
       name: AuthStore.name,
-      properties: ['email', 'state'],
+      properties: ['email', 'state', 'token', 'firstName', 'lastName', 'status', 'isVerified'],
     });
   }
 

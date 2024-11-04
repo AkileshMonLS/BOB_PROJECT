@@ -1,30 +1,50 @@
-import {Navio} from 'rn-navio';
-import {useAppearance} from '@app/utils/hooks';
+import { Navio } from 'rn-navio';
+import { useAppearance } from '@app/utils/hooks';
 import {
   screenDefaultOptions,
   tabScreenDefaultOptions,
   drawerScreenDefaultOptions,
 } from '@app/utils/designSystem';
-import {AuthLogin} from './screens/auth/login';
-import {Welcome} from './screens/welcome/index';
+import { AuthLogin } from './screens/auth/login';
+import { Welcome } from './screens/welcome/index';
+import { AuthRegister } from './screens/auth/register';
+import { VerifyOTP } from './screens/auth/otp-verification';
+import { MyProfile } from './screens/profile/my-profile';
+import { RequestPhoneNumber } from './screens/auth/phone-number';
+import { HomePage } from './screens/home/home';
 
 // NAVIO
 export const navio = Navio.build({
   screens: {
     Welcome,
+    AuthRegister,
+    RequestPhoneNumber,
+    VerifyOTP,
+    MyProfile,
     // for auth flow
-    AuthLogin : {
+    AuthLogin: {
       component: AuthLogin,
       options: {
         headerTitle: 'Login',
         statusBarTranslucent: true,
         statusBarColor: 'transparent'
       }
-    },    
+    },
+    HomePage
   },
   stacks: {
     AuthStack: {
-      screens: ['AuthLogin','Welcome'],
+      screens: ['Welcome','AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile'],
+      navigatorProps: {
+        screenOptions: {
+          headerShown: false,
+          statusBarTranslucent: true,
+          statusBarColor: 'transparent'
+        }
+      }
+    },
+    HomeStack: {
+      screens: ['HomePage'],
       navigatorProps: {
         screenOptions: {
           headerShown: false,
@@ -37,7 +57,7 @@ export const navio = Navio.build({
     // for auth flow
     AuthFlow: ['AuthLogin'],
   },
-  
+
   hooks: [useAppearance],
   defaultOptions: {
     stacks: {

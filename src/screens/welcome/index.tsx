@@ -42,7 +42,7 @@ export const Welcome: NavioScreen = observer(() => {
             </View>
             <View style={styles.buttonWrap}>
                 <Button label={t.do('login')}
-                onPress={()=>navio.push('AuthLogin', {type: 'push'})}
+                    onPress={() => navio.push('AuthLogin', { type: 'push' })}
                     labelStyle={{ color: appColors.primary, fontWeight: 600 }}
                     size={Button.sizes.large}
                     avoidMinWidth
@@ -51,6 +51,7 @@ export const Welcome: NavioScreen = observer(() => {
                 />
 
                 <Button label={t.do('register')}
+                    onPress={() => navio.push('AuthRegister', { type: 'push' })}
                     size={Button.sizes.large}
                     avoidMinWidth
                     style={{ width: wp(70), height: hp(5), borderWidth: 1, borderColor: appColors.secondary }}
@@ -59,6 +60,7 @@ export const Welcome: NavioScreen = observer(() => {
 
                 <Button label={t.do('continue_as_guest')}
                     size={Button.sizes.large}
+                    onPress={() => navio.stacks.setRoot('HomeStack')}
                     avoidMinWidth
                     link
                     labelStyle={{ color: appColors.secondary, fontWeight: 600 }}

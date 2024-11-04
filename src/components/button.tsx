@@ -1,22 +1,26 @@
 import React from 'react';
-import {View, Text, MarginModifiers, Modifiers} from 'react-native-ui-lib';
-import {Bounceable} from 'rn-bounceable';
+import { StyleProp, ViewStyle } from 'react-native';
+import { View, Text, MarginModifiers, Modifiers } from 'react-native-ui-lib';
+import { Bounceable } from 'rn-bounceable';
 
 type Props = Modifiers.MarginModifiers &
   Modifiers.FlexModifiers & {
     label?: string;
     onPress?: PureFunc;
     size?: 'medium' | 'small';
+    containerStyle?: StyleProp<ViewStyle>;
+    buttonStyle?: StyleProp<ViewStyle>;
+    buttonLabelStyle?: StyleProp<ViewStyle>;
   };
 
-export const BButton: React.FC<Props> = ({label, onPress, size = 'medium', ...modifiers}) => {
-  const textSize = size === 'medium' ? {text65M: true} : {text70: true};
+export const BButton: React.FC<Props> = ({ label, onPress, size = 'medium', buttonStyle = {}, buttonLabelStyle = {}, containerStyle = {}, ...modifiers }) => {
+  const textSize = size === 'medium' ? { text65M: true } : { text70: true };
 
   return (
-    <View {...modifiers}>
+    <View style={containerStyle} {...modifiers}>
       <Bounceable onPress={onPress}>
-        <View center bg-primary padding-s4 br40>
-          <Text _white {...textSize}>
+        <View style={buttonStyle} center bg-primary padding-s4 br40>
+          <Text style={buttonLabelStyle} _white {...textSize}>
             {label}
           </Text>
         </View>
@@ -25,7 +29,7 @@ export const BButton: React.FC<Props> = ({label, onPress, size = 'medium', ...mo
   );
 };
 
-export const HeaderButton: React.FC<Props> = ({label, onPress, ...modifiers}) => {
+export const HeaderButton: React.FC<Props> = ({ label, onPress, ...modifiers }) => {
   return (
     <View {...modifiers}>
       <Bounceable onPress={onPress}>

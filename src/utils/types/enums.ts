@@ -1,22 +1,17 @@
 const _languages = {
   system: 'System',
-  en: 'EN',
-  de: 'DE',
-  ru: 'RU',
+  en: 'EN', // English
+  de: 'DE', // German
+  es: 'ES', //spanish
 } as const;
 export type Language = keyof typeof _languages;
 export type LanguageUI = typeof _languages[Language];
-export const languageToUI: Record<Language, LanguageUI> = {
-  system: 'System',
-  en: 'EN',
-  de: 'DE',
-  ru: 'RU',
-};
+export const languageToUI: Record<Language, LanguageUI> = _languages;
 export const languageUIToInternal: Record<LanguageUI, Language> = {
   System: 'system',
   EN: 'en',
   DE: 'de',
-  RU: 'ru',
+  ES: 'es',
 };
 export const languages = Object.keys(languageToUI) as Language[];
 export const languagesUI = Object.keys(languageUIToInternal) as LanguageUI[];

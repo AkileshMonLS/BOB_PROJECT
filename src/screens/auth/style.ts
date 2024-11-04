@@ -1,26 +1,69 @@
 import { hp, wp } from '@app/constants/app-height-width';
 import { appColors } from '@app/constants/colors';
-import { StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: appColors.primary,
-        flexDirection: 'column',
         justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingBottom: hp(5)
+        padding: 16,
+        paddingTop: (StatusBar.currentHeight || 0)
     },
-    logoWrapper: {
-        height: hp(30),
-        alignSelf: 'center'
-
+    title: {
+        fontSize: 20,
+        marginBottom: 24,
+        fontWeight: '500',
+        textAlign: 'center',
+        textTransform: 'uppercase',
+        color: appColors.deepGrey
     },
-    buttonWrap: {
-        height: hp(20),
-        width: wp(90),
-        flexDirection: 'column',
+    input: {
+        borderBottomColor: appColors.lightGray,  // Color of the bottom border
+        borderBottomWidth: 1,       // Width of the bottom border
+        fontSize: 16,
+        fontWeight: '500',
+        paddingBottom: 15,
+        paddingTop: 15,
+        color: appColors.black,
+    },
+    error: {
+        color: 'red',
+        marginBottom: 12,
+    },
+    dividerText: {
+        color: appColors.lightGray,
+        textAlign: 'center',
+        paddingTop: 25,
+        paddingBottom: 25,
+        fontSize: 12,
+        fontWeight: '400',
+        textTransform: 'uppercase',
+    },
+    dropDownItem: {
+        padding: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: appColors.lightGray
+    },
+    fbButton: {
+        marginTop: 20,
+    },
+    authButtonWrp: {
+        display: 'flex',
         justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: hp(1)
+        flexDirection: 'row',
     },
+    authButtonStyle: {
+        color: appColors.deepGrey,
+        fontWeight: '500',
+        textTransform: 'uppercase', 
+        fontSize: 16,
+    },
+    infoText: {
+        color: appColors.black1C,
+        textAlign: 'center',
+        paddingTop: 20,
+        paddingBottom: 25,
+        fontSize: 12,
+        fontWeight: '500',
+        textTransform: 'none',
+    }
 });

@@ -1,6 +1,6 @@
 import localeEn from "./locale-en";
-import localeGe from "./locale-ge";
+import localeDe from "./locale-de";
 
 export const en = {...localeEn}; // English locale
 
-export const ge = localeGe; // German locale
+export const de = {...localeDe}; // German locale

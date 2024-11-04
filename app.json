@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "bob.german.app",
-    "slug": "bob.german.app",
+    "name": "BOB",
+    "slug": "bobgermanapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.png",
-    "scheme": "myapp",
+    "scheme": "bob.german.app",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/images/splash.png",
@@ -22,17 +22,18 @@
       },
       "package": "com.bob.android.app"
     },
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
-    },
     "plugins": [
       "expo-router",
       "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6966c00b-3651-436f-8c0d-3a9890c4f9d4"
+      }
+    },
+    "owner": "remsy.tharakan"
   }
 }

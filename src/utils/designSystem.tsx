@@ -18,10 +18,10 @@ const colors = {
   primary: '#55986C', // green
   secondary: '##FFFFFF', // white
   accent: '#55986C', // yellow
-  _black: Colors.rgba(20, 20, 20, 1),
-  _black2: Colors.rgba(50, 50, 50, 1),
-  _white: Colors.rgba(250, 250, 250, 1),
-  _white2: Colors.rgba(230, 230, 230, 1),
+  _black: Colors.rgba(20, 20, 20, 1) || '#000000',
+  _black2: Colors.rgba(50, 50, 50, 1) || '#e4e4e4',
+  _white: Colors.rgba(250, 250, 250, 1) || '#ffffff',
+  _white2: Colors.rgba(230, 230, 230, 1) || '#ffffff',
 };
 
 const themes: Record<Appearance, ThemeColors> = {
