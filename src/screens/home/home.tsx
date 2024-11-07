@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import { hp, wp } from '@app/constants/app-height-width';
 import { WorkList } from './list';
+import { Map } from './map';
 
 
 export const HomePage: NavioScreen = observer(() => {
@@ -33,9 +34,10 @@ export const HomePage: NavioScreen = observer(() => {
     };
 
     const FirstRoute = () => (
-        <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center' }} >
-            <Text>Map</Text>
-        </View>
+        // <View style={{ flex: 1, backgroundColor: '#fff', alignItems: 'center' }} >
+        //     <Text>Map</Text>
+        // </View>
+        <Map />
     );
 
     const SecondRoute = () => (

@@ -159,5 +159,40 @@ export const styles = StyleSheet.create({
     listItemText: {
         color: appColors.secondary,
     },
+    map: {
+        width: '100%',
+        height: '100%',
+    },
+    mapIcon: {
+        height: 32,
+        width: 32,
+        borderRadius: 5
+    },
+    mapCalloutIconFlex: {
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: 5,
+        width: '100%',
+    },
+    mapCalloutFlexeachListItems: {
+        display: 'flex',
+        flexDirection: 'row',
+        gap: 5,
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingVertical: 2,
+        paddingHorizontal: 5,
+        borderWidth: 1,
+        borderColor: 'hsla(260,11%,95%,1)',
+        borderRadius: 5,
 
+    },
+    mapCalloutIconsText: {
+        color: appColors.deepGrey,
+    },
+    mapCalloutText: {
+        color: appColors.deepGrey,
+        fontSize: 12
+    }
 });

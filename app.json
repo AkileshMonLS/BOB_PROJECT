@@ -20,10 +20,14 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDNr4joB_j09NgQHwJZzAITvOCeop8OA30"
+        }
+      },
       "package": "com.bob.android.app"
     },
     "plugins": [
-      "expo-router",
       "expo-localization"
     ],
     "experiments": {
