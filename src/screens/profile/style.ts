@@ -57,4 +57,8 @@ export const styles = StyleSheet.create({
         fontWeight: '500',
         paddingTop: 10,
     },
+    error: {
+        color: 'red',
+        marginBottom: 12,
+    },
 })
