@@ -19,8 +19,8 @@ export const styles = StyleSheet.create({
     input: {
         borderBottomColor: appColors.lightGray,  // Color of the bottom border
         borderBottomWidth: 1,       // Width of the bottom border
-        fontSize: wp(3),
-        fontWeight: '500',
+        fontSize: wp(4),
+        fontWeight: '400',
         paddingBottom: 15,
         paddingTop: 15,
         color: appColors.black,
@@ -29,19 +29,38 @@ export const styles = StyleSheet.create({
         color: 'red',
         marginBottom: 12,
     },
-    dividerText: {
+    registerDividerText: {
         color: appColors.lightGray,
+        paddingTop: 25,
+        paddingBottom: 30,
+        fontSize: wp(4),
+        fontWeight: '400',
         textAlign: 'center',
+    },
+    dividerText1: {
+        color: appColors.black,
+        fontSize: wp(5),
+        fontWeight: '400',
+        // textTransform: 'uppercase',
+    },
+    dividerText2: {
+        color: appColors.black,
         paddingTop: 25,
         paddingBottom: 25,
         fontSize: wp(3),
         fontWeight: '400',
-        textTransform: 'uppercase',
+        // textTransform: 'uppercase',
     },
     dropDownItem: {
         padding: 10,
         borderBottomWidth: 1,
         borderBottomColor: appColors.lightGray
+    },
+    selectCountry: {
+        borderBottomWidth: 1,
+        borderBottomColor: appColors.lightGray, // Adjust color as needed
+        paddingBottom: 15,
+        paddingTop: 15,
     },
     fbButton: {
         marginTop: 20,
@@ -54,7 +73,7 @@ export const styles = StyleSheet.create({
     authButtonStyle: {
         color: appColors.deepGrey,
         fontWeight: '500',
-        textTransform: 'uppercase', 
+        textTransform: 'uppercase',
         fontSize: wp(3.5),
     },
     infoText: {
@@ -65,5 +84,31 @@ export const styles = StyleSheet.create({
         fontSize: wp(3),
         fontWeight: '500',
         textTransform: 'none',
+    },
+    passwordInputContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderBottomWidth: 1,
+        borderColor: appColors.lightGray,
+    },
+    passowrdInput: {
+        flex: 1,
+        flexDirection: 'row',
+        borderBottomColor: appColors.lightGray,
+        fontSize: wp(4),
+        fontWeight: '400',
+        paddingBottom: 15,
+        paddingTop: 15,
+        color: appColors.black,
+    },
+    icon: {
+        paddingHorizontal: 8,
+    },
+    socialLoginIconFlex: {
+        display: 'flex',
+        flexDirection: 'row',
+        gap: 20,
+        justifyContent: 'center',
+        alignItems: 'center'
     }
 });

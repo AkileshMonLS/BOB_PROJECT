@@ -5,8 +5,6 @@ import { observer } from 'mobx-react';
 import { NavioScreen } from 'rn-navio';
 import { SelectCountry } from 'react-native-element-dropdown';
 import Toast from 'react-native-toast-message';
-
-
 import { useStores } from '@app/stores';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
@@ -16,19 +14,20 @@ import english from '../../../assets/images/english.png';
 import german from '../../../assets/images/german.png';
 import ApiCaller from '@app/services/api/general';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
-
-
+import Entypo from '@expo/vector-icons/Entypo';
+import { Image } from 'expo-image';
 
 export const AuthRegister: NavioScreen = observer(() => {
   useAppearance();  // for Dark Mode
   const selectedLanguage = useAppearance().lang;
-  const { t, navio} = useServices();
+  const { t, navio } = useServices();
   const navigation = navio.useN();
   const { auth, ui } = useStores();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false); // Track login attempts
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Create a ref for the password input
@@ -127,7 +126,7 @@ export const AuthRegister: NavioScreen = observer(() => {
       const apiCaller = new ApiCaller('user/register/initiate');
 
       apiCaller.postData(postData)
-        .then((data) => {     
+        .then((data) => {
           if (data.success && data.data.token) {
             const user = data.data;
             auth.setMany({
@@ -145,7 +144,7 @@ export const AuthRegister: NavioScreen = observer(() => {
             type: 'error',
             text1: 'Something went wrong!',
             text2: 'Please try again after sometime.',
-            position: 'top',            
+            position: 'top',
             visibilityTime: 5000,
           });
         })
@@ -166,7 +165,7 @@ export const AuthRegister: NavioScreen = observer(() => {
       keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0} // Adjust offset for iOS
     >
       <SafeAreaView style={styles.container}>
-      <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Registering...' />
+        <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Registering...' />
         <View>
           <Text style={styles.title}>{t.do('register')}</Text>
           <SelectCountry
@@ -183,6 +182,7 @@ export const AuthRegister: NavioScreen = observer(() => {
               ui.set('language', selectedLanguage)
               setLanguage(selectedLanguage);
             }}
+            style={styles.selectCountry}
           />
 
           <TextInput
@@ -198,43 +198,62 @@ export const AuthRegister: NavioScreen = observer(() => {
           />
           {emailError ? <Text style={styles.error}>{emailError}</Text> : null}
 
-          <TextInput
-            ref={passwordInputRef}
-            style={styles.input}
-            placeholder={t.do('password')}
-            value={password}
-            onChangeText={handlePasswordChange}
-            placeholderTextColor={appColors.lightGray}
-            secureTextEntry
-            onSubmitEditing={onSubmit}
-          />
+          <View style={styles.passwordInputContainer}>
+            <TextInput
+              ref={passwordInputRef}
+              style={styles.passowrdInput}
+              placeholder={t.do('password')}
+              value={password}
+              onChangeText={handlePasswordChange}
+              placeholderTextColor={appColors.lightGray}
+              secureTextEntry={!isPasswordVisible}
+              onSubmitEditing={onSubmit}
+            />
+            <TouchableOpacity onPress={() => setIsPasswordVisible(!isPasswordVisible)} style={styles.icon}>
+              <Entypo
+                name={isPasswordVisible ? "eye-with-line" : "eye"}
+                size={24}
+                color={appColors.lightGray}
+              />
+            </TouchableOpacity>
+          </View>
           {passwordError ? <Text style={styles.error}>{passwordError}</Text> : null}
 
-          {/* <Text style={styles.dividerText}>oder</Text> */}
-          {/* <Image
-            source={require('../../../assets/images/svg-icons/fb.svg')}
-            style={{
-              width: "100%",
-              height: 50
+          <Text style={styles.registerDividerText}>oder</Text>
 
-            }}
-            resizeMode='contain'
-          /> */}
-
+          <View style={styles.socialLoginIconFlex}>
+            <TouchableOpacity>
+              <Image
+                source={require('../../../assets/images/google-icon.png')}
+                style={{
+                  width: 48,
+                  height: 48
+                }}
+                contentFit="cover"
+              />
+            </TouchableOpacity>
+            <TouchableOpacity>
+              <Image
+                source={require('../../../assets/images/fb-icon.png')}
+                style={{
+                  width: 48,
+                  height: 48
+                }}
+                contentFit="cover"
+              />
+            </TouchableOpacity>
+          </View>
         </View>
+
         <View style={styles.authButtonWrp}>
-
-
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <Text style={styles.authButtonStyle}>{t.do('back')}</Text>
           </TouchableOpacity>
-
           <TouchableOpacity
             disabled={emailError !== '' || passwordError !== ''}
             onPress={() => onSubmit()}>
             <Text style={styles.authButtonStyle}>{t.do('next')}</Text>
           </TouchableOpacity>
-
         </View>
       </SafeAreaView>
     </KeyboardAvoidingView>

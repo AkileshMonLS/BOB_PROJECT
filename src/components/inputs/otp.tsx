@@ -22,40 +22,60 @@ export const OTPInput: React.FC<Props> = ({ count = 4, isError = false, errorTxt
 
         // Move to the next input field if the current one is filled
         if (text && index < count - 1) {
-            inputRefs.current[index + 1]?.focus(); // Use optional chaining
-        }
-        // Move to the previous input field if the current one is empty
-        if (!text && index > 0) {
-            inputRefs.current[index - 1]?.focus();
+            inputRefs.current[index + 1]?.focus();
         }
 
         // If the OTP is fully entered, call the onComplete function
         if (newOtp.every((digit) => digit)) {
-            onComplete(newOtp.join('')); // Join the OTP array into a string
+            onComplete(newOtp.join(''));
         }
     };
+
+    const handleBackspace = (index: number) => {
+        if (otp[index] === '') {
+            if (index > 0) {
+                inputRefs.current[index - 1]?.focus();
+                const newOtp = [...otp];
+                newOtp[index - 1] = ''; // Clear previous input
+                setOtp(newOtp);
+            }
+        } else {
+            const newOtp = [...otp];
+            newOtp[index] = '';
+            setOtp(newOtp);
+        }
+    };
+
     return (
         <View style={styles.inputContainer}>
             <View style={styles.otpContainer}>
-            {otp.map((value, index) => (
-                <TextInput
-                    key={index}
-                    style={styles.input}
-                    value={value}
-                    ref={(ref) => (inputRefs.current[index] = ref)}
-                    onChangeText={(text) => handleInputChange(text, index)}
-                    // keyboardType="numeric"
-                    maxLength={1} // Limit to 1 character
-                />
-            ))}
+                {otp.map((value, index) => (
+                    <TextInput
+                        key={index}
+                        style={styles.input}
+                        value={value}
+                        ref={(ref) => (inputRefs.current[index] = ref)}
+                        onChangeText={(text) => handleInputChange(text, index)}
+                        onKeyPress={({ nativeEvent }) => {
+                            if (nativeEvent.key === 'Backspace') {
+                                handleBackspace(index);
+                            }
+                        }}
+                        keyboardType="numeric"
+                        maxLength={1} // Limit to 1 character
+                    />
+                ))}
             </View>
-            {(isError && errorTxt) ? <Text style={styles.errText}>{errorTxt}</Text> : helperTxt ? <Text style={styles.helpText}>{helperTxt}</Text> : null}
+            {isError && errorTxt ? (
+                <Text style={styles.errText}>{errorTxt}</Text>
+            ) : helperTxt ? (
+                <Text style={styles.helpText}>{helperTxt}</Text>
+            ) : null}
         </View>
     );
 };
 
 const styles = StyleSheet.create({
-    
     inputContainer: {
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -66,8 +86,8 @@ const styles = StyleSheet.create({
         paddingTop: 10,
     },
     input: {
-        borderBottomColor: appColors.lightGray,  // Color of the bottom border
-        borderBottomWidth: 1,       // Width of the bottom border
+        borderBottomColor: appColors.lightGray,
+        borderBottomWidth: 1,
         fontSize: 30,
         fontWeight: '700',
         width: 60,
@@ -92,5 +112,5 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: '400',
         textTransform: 'none',
-    }
+    },
 });

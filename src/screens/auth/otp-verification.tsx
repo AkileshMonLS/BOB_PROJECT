@@ -109,7 +109,7 @@ export const VerifyOTP: NavioScreen = observer(() => {
             labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
-            style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
+            style={{ borderColor: appColors.primary, borderWidth: 1 }}
             backgroundColor={appColors.secondary}
           />
           <Button label={t.do('proceed')}
@@ -117,7 +117,7 @@ export const VerifyOTP: NavioScreen = observer(() => {
             onPress={onSubmit}
             labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
-            style={{ height: hp(4) }}
+            // style={{ height: hp(4) }}
             avoidMinWidth
             backgroundColor={appColors.primary}
           />

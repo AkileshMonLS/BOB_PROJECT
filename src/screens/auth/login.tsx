@@ -4,7 +4,6 @@ import { TextInput } from 'react-native-gesture-handler';
 import { View, Text } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { NavioScreen } from 'rn-navio';
-
 import { useStores } from '@app/stores';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
@@ -13,8 +12,7 @@ import { appColors } from '@app/constants/colors';
 import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
-
-
+import Entypo from '@expo/vector-icons/Entypo';
 
 export const AuthLogin: NavioScreen = observer(() => {
   useAppearance(); // for Dark Mode
@@ -25,6 +23,7 @@ export const AuthLogin: NavioScreen = observer(() => {
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false); // Track login attempts
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Create a ref for the password input
@@ -127,11 +126,11 @@ export const AuthLogin: NavioScreen = observer(() => {
               token: user?.token,
               language: user?.language
             });
-            if (user?.registrationCompleted) {
+            // if (user?.registrationCompleted) {
               navio.stacks.setRoot('HomeStack');
-            } else {
-              navio.push('RequestPhoneNumber', { type: 'push' });
-            }            
+            // } else {
+            //   navio.push('RequestPhoneNumber', { type: 'push' });
+            // }
           } else {
             setEmailError(data.message || "Something went wrong!.");
           }
@@ -172,16 +171,25 @@ export const AuthLogin: NavioScreen = observer(() => {
           />
           {emailError ? <Text style={styles.error}>{emailError}</Text> : null}
 
-          <TextInput
-            ref={passwordInputRef}
-            style={styles.input}
-            placeholder={t.do('password')}
-            value={password}
-            onChangeText={handlePasswordChange}
-            placeholderTextColor={appColors.lightGray}
-            secureTextEntry
-            onSubmitEditing={onSubmit}
-          />
+          <View style={styles.passwordInputContainer}>
+            <TextInput
+              ref={passwordInputRef}
+              style={styles.passowrdInput}
+              placeholder={t.do('password')}
+              value={password}
+              onChangeText={handlePasswordChange}
+              placeholderTextColor={appColors.lightGray}
+              secureTextEntry={!isPasswordVisible}
+              onSubmitEditing={onSubmit}
+            />
+            <TouchableOpacity onPress={() => setIsPasswordVisible(!isPasswordVisible)} style={styles.icon}>
+              <Entypo
+                name={isPasswordVisible ? "eye-with-line" : "eye"}
+                size={24}
+                color={appColors.lightGray}
+              />
+            </TouchableOpacity>
+          </View>
           {passwordError ? <Text style={styles.error}>{passwordError}</Text> : null}
 
           {/* <Text style={styles.dividerText}>oder</Text>

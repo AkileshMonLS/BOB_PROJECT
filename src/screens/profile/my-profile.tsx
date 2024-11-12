@@ -104,19 +104,20 @@ export const MyProfile: NavioScreen = observer(() => {
       postData.append('firstname', firstName);
       postData.append('lastname', lastName);
 
-      // Handle Avatar image
-      if (avatar) {
-        const response = await fetch(avatar.uri);  // Fetch the image from the URI
-        const blob = await response.blob();        // Convert the response to a Blob
-        postData.append('avatar', blob, avatar.fileName);  // Append the Blob and file name
-      }
+      // // Handle Avatar image
+      // if (avatar) {
+      //   const response = await fetch(avatar.uri);  // Fetch the image from the URI
+      //   const blob = await response.blob();        // Convert the response to a Blob
+      //   postData.append('avatar', blob, avatar.fileName);  // Append the Blob and file name
+      // }
 
-      // Handle Cover Photo image
-      if (coverPhoto) {
-        const response = await fetch(coverPhoto.uri);  // Fetch the image from the URI
-        const blob = await response.blob();        // Convert the response to a Blob
-        postData.append('coverphoto', blob, coverPhoto.fileName);  // Append the Blob and file name
-      }
+      // // Handle Cover Photo image
+      // if (coverPhoto) {
+      //   const response = await fetch(coverPhoto.uri);  // Fetch the image from the URI
+      //   const blob = await response.blob();        // Convert the response to a Blob
+      //   postData.append('coverphoto', blob, coverPhoto.fileName);  // Append the Blob and file name
+      // }
+      
       const apiCaller = new ApiCaller('user/register/complete');
       apiCaller.patchData('', postData).then((data) => {
         navio.stacks.setRoot('HomeStack');

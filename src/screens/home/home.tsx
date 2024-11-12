@@ -51,7 +51,7 @@ export const HomePage: NavioScreen = observer(() => {
 
     const layout = useWindowDimensions();
 
-    const [index, setIndex] = React.useState(1);
+    const [index, setIndex] = React.useState(0);
     const [routes] = React.useState([
         { key: 'first', title: t.do('map') },
         { key: 'second', title: t.do('list') },

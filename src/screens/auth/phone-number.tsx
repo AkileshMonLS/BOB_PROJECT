@@ -4,8 +4,6 @@ import { TextInput } from 'react-native-gesture-handler';
 import { View, Text, Button } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { NavioScreen } from 'rn-navio';
-
-
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
 import { styles } from './style';
@@ -14,8 +12,6 @@ import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import { hp, wp } from '@app/constants/app-height-width';
-
-
 
 export const RequestPhoneNumber: NavioScreen = observer(() => {
   useAppearance(); // for Dark Mode
@@ -83,14 +79,12 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
     isFormValid();
   };
 
-
   // Function to handle submission of phone number
   const handleNumberSubmit = () => {
     if (isFormValid()) {
       onSubmit();
     }
   };
-
 
   return (
     <KeyboardAvoidingView
@@ -105,21 +99,18 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
 
           <TextInput
             style={[styles.input, { marginBottom: 15 }]}
-            placeholder="Phone number"
+            placeholder={t.do('phone_number')}
             value={phoneNumber}
             onChangeText={handleNumberChange}
-            placeholderTextColor={appColors.lightGray}
+            placeholderTextColor={appColors.primary}
             keyboardType="phone-pad"
             autoCapitalize="none"
             returnKeyType="next" // Show "next" on the keyboard
             onSubmitEditing={handleNumberSubmit}
           />
           {phoneNumberError ? <Text style={styles.error}>{phoneNumberError}</Text> : null}
-
-
-
-          <Text style={styles.dividerText}>{t.do('phone_number')}</Text>
-          <Text style={styles.dividerText}>{t.do('otp_request_message')}</Text>
+          <Text style={styles.dividerText1}>{t.do('phone_number')}</Text>
+          <Text style={styles.dividerText2}>{t.do('otp_request_message')}</Text>
         </View>
         <View style={styles.authButtonWrp}>
           <Button label={t.do('cancel')}
@@ -127,7 +118,7 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
             labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
-            style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
+            style={{ borderColor: appColors.primary, borderWidth: 1 }}
             backgroundColor={appColors.secondary}
           />
           <Button label={t.do('proceed')}
@@ -135,12 +126,10 @@ export const RequestPhoneNumber: NavioScreen = observer(() => {
             onPress={onSubmit}
             labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
-            style={{ height: hp(4) }}
+            // style={{ height: hp(4) }}
             avoidMinWidth
             backgroundColor={appColors.primary}
           />
-
-
         </View>
       </SafeAreaView>
     </KeyboardAvoidingView>
