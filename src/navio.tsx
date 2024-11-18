@@ -12,6 +12,7 @@ import { VerifyOTP } from './screens/auth/otp-verification';
 import { MyProfile } from './screens/profile/my-profile';
 import { RequestPhoneNumber } from './screens/auth/phone-number';
 import { HomePage } from './screens/home/home';
+import {CreateNewWork} from './screens/create-new-work/create-new-work'
 
 // NAVIO
 export const navio = Navio.build({
@@ -30,11 +31,12 @@ export const navio = Navio.build({
         statusBarColor: 'transparent'
       }
     },
-    HomePage
+    HomePage,
+    CreateNewWork,
   },
   stacks: {
     AuthStack: {
-      screens: ['Welcome','AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage'],
+      screens: ['Welcome', 'AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage', 'CreateNewWork'],
       navigatorProps: {
         screenOptions: {
           headerShown: false,
@@ -44,7 +46,7 @@ export const navio = Navio.build({
       }
     },
     HomeStack: {
-      screens: ['HomePage'],
+      screens: ['HomePage', 'CreateNewWork'],
       navigatorProps: {
         screenOptions: {
           headerShown: false,

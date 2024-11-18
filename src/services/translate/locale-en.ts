@@ -13,5 +13,6 @@ export default {
     please_enter_otp: "Please enter the OTP you received via SMS",
     map: "Map",
     list: "List",
-
+    further: "Further",
+    back_ward: "Back"
 }

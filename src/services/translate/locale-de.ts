@@ -13,5 +13,6 @@ export default {
     please_enter_otp: "Bitte geben sie den von uns per SMS erhaltenen code ein.",
     map: "KARTE",
     list: "LISTE",
-    
+    further: "WEITER",
+    back_ward: "ZURUCK"
 }
