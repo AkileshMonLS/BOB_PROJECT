@@ -61,7 +61,7 @@ export const Welcome: NavioScreen = observer(() => {
 
                 <Button label={t.do('continue_as_guest')}
                     size={Button.sizes.large}
-                    onPress={() => navio.push('CreateNewWork')}
+                    onPress={() => navio.push('HomePage')}
                     avoidMinWidth
                     link
                     labelStyle={{ color: appColors.secondary, fontWeight: 600, fontSize:wp(3.5), lineHeight:wp(4) }}
