@@ -7,6 +7,7 @@ const getAuthToken = ()=>''
 
 const axiosInstance = axios.create({
   baseURL: apiURL,
+  //  baseURL:"http://192.168.1.6:3001/"
   // timeout: 1000,
   // headers: { 'Authorization': `Bearer ${getAuthToken()}` }
 });

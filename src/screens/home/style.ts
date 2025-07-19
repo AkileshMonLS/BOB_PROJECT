@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
     },
     sliderText: {
         fontSize: 12,
-        color: appColors.primary,
+        // color: appColors.primary,
         marginLeft: 'auto',
         marginRight: 'auto',
         marginTop: 0,
@@ -82,15 +82,15 @@ export const styles = StyleSheet.create({
         padding: 5,
         paddingTop: 2,
         paddingBottom: 2,
-        backgroundColor: '#fff',
+        // backgroundColor: '#fff',
         shadowColor: appColors.black,
         shadowOffset: {
             width: 0,
             height: 5,
         },
-        shadowOpacity: 0.9,
-        shadowRadius: 10,
-        elevation: 3,
+        // shadowOpacity: 0.9,
+        // shadowRadius: 10,
+        // elevation: 3,
         position: 'absolute',
         left: '50%',
         transform: [
@@ -121,9 +121,8 @@ export const styles = StyleSheet.create({
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'space-between',
-        padding: 15,
-        paddingLeft: 10,
-        paddingRight: 10,
+        paddingVertical: 10,
+        paddingHorizontal: 10,
         backgroundColor: '#1E090999',
         zIndex: 1,
         position: 'absolute',
@@ -138,26 +137,29 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
     },
     listImgBox: {
-        height: 225,
+        height: 134,
         width: '100%',
     },
     listImg: {
         width: '100%',
-        height: '100%',
+        height: 134,
     },
     listBoxContent: {
-        padding: 20,
-        paddingLeft: 15,
-        paddingRight: 15,
+        paddingVertical: 10,
+        paddingHorizontal: 15,
         backgroundColor: appColors.secondary,
     },
     listBoxText: {
         color: appColors.black1C,
-        fontSize: 16,
+        fontSize: 12,
         fontWeight: '500',
+        lineHeight: 20
     },
     listItemText: {
         color: appColors.secondary,
+        fontSize: 12,
+        fontWeight: '500',
+        lineHeight: 20
     },
     map: {
         width: '100%',

@@ -14,5 +14,12 @@ export default {
     map: "Map",
     list: "List",
     further: "Further",
-    back_ward: "Back"
+    back_ward: "Back",
+    photo: "Photo",
+    video: "Video",
+    enter_a_short_description:"Enter a short description",
+    put_online: "Put online",
+    to_my_orders: "To my orders",
+    my_jobs: "My Jobs",
+    my_orders: "My orders",
 }

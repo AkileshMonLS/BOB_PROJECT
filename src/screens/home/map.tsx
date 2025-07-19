@@ -10,21 +10,13 @@ import { useServices } from '@app/services';
 import { styles } from './style';
 import MapView, { Callout, Marker } from 'react-native-maps';
 
-export const Map: NavioScreen = observer(() => {
+export const Map: React.FC<any> = observer(({ mapRef, location, distance, setDistance, searchText, handleSearch,filterDialog, setFilterDialog }) => {
     useAppearance(); // for Dark Mode
-    // const {ui} = useStores();
+
     const { navio, t } = useServices();
     const navigation = navio.useN();
 
     const { width } = Dimensions.get('window');
-
-    const [distance, setDistance] = useState(10);
-    const [location, setLocation] = useState({
-        latitude: 50.1109,
-        longitude: 8.6821,
-        latitudeDelta: 0.0922,
-        longitudeDelta: 0.0421,
-    });
 
     // Start
     useEffect(() => {
@@ -48,16 +40,15 @@ export const Map: NavioScreen = observer(() => {
                         contentPosition={'center'}
                     />
                     <TextInput
-                        placeholder={'Search...'}
-                        // value={}
-                        // onChangeText={}
+                        placeholder={'Search'}
+                        value={searchText}
+                        onChangeText={(value) => handleSearch(value)}
                         placeholderTextColor={appColors.lightGray}
                         style={[styles.input]}
-                    // onSubmitEditing={onSubmit}
                     />
                 </View>
                 <View style={[styles.filterBox]}>
-                    <TouchableOpacity onPress={() => Alert.alert('Filter')}>
+                    <TouchableOpacity onPress={()=>{setFilterDialog(!filterDialog)}}>
                         <Image
                             style={{ height: 35, width: 35, borderRadius: 8 }}
                             source={require('../../../assets/images/filter.png')}
@@ -68,12 +59,11 @@ export const Map: NavioScreen = observer(() => {
             </View>
             <View style={[styles.sliderBox]}>
                 {/* make opacity 1 to show the title */}
-                <Text style={[styles.sliderText, { opacity: 1 }]}>
+                <Text style={[styles.sliderText, { top: 4, color: distance > 50 ? appColors.secondary : appColors.primary }]}>
                     {distance} km
                 </Text>
                 <Incubator.Slider
                     value={distance}
-                    // minimumValue={10}
                     maximumValue={100}
                     enableThumbShadow
                     step={10}
@@ -82,11 +72,11 @@ export const Map: NavioScreen = observer(() => {
                     maximumTrackTintColor={appColors.secondary}
                     thumbTintColor={appColors.primary}
                     thumbStyle={styles.customThumb}
-                    // activeThumbStyle={styles.rangeSliderActiveThumb}
                     onValueChange={value => setDistance(value)}
                 />
             </View>
             <MapView
+                ref={mapRef}
                 style={styles.map}
                 region={location}>
                 {location && (

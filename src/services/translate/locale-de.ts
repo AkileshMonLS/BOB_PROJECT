@@ -14,5 +14,12 @@ export default {
     map: "KARTE",
     list: "LISTE",
     further: "WEITER",
-    back_ward: "ZURUCK"
+    back_ward: "ZURUCK",
+    photo: "FOTO",
+    video: "VIDEO",
+    enter_a_short_description: "Gib eine kurze Beschreibung ein",
+    put_online: "Online stellen",
+    to_my_orders: "zu meinen Aufträgen",
+    my_jobs: "Meine Jobs",
+    my_orders: "Meine Aufträge",
 }

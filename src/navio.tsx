@@ -12,7 +12,16 @@ import { VerifyOTP } from './screens/auth/otp-verification';
 import { MyProfile } from './screens/profile/my-profile';
 import { RequestPhoneNumber } from './screens/auth/phone-number';
 import { HomePage } from './screens/home/home';
-import {CreateNewWork} from './screens/create-new-work/create-new-work'
+import { CreateNewWork } from './screens/create-new-work/create-new-work';
+import { ExternalViewProfileWorker } from './screens/large-profile-worker/external-view-profile-worker';
+import { Settings } from './screens/large-profile-worker/settings';
+import { SelectFiveCategory } from './screens/large-profile-worker/select-five-category';
+import { EditProfile } from './screens/large-profile-worker/edit-profile';
+import { PushNotifications } from './screens/large-profile-worker/push-notfications';
+import { Help } from './screens/large-profile-worker/help';
+import { Faq } from './screens/large-profile-worker/faq';
+import {ContactSupport} from './screens/large-profile-worker/contact-support';
+import {NotificationHome} from './screens/Notification/home';
 
 // NAVIO
 export const navio = Navio.build({
@@ -33,10 +42,21 @@ export const navio = Navio.build({
     },
     HomePage,
     CreateNewWork,
+    ExternalViewProfileWorker,
+    Settings,
+    SelectFiveCategory,
+    EditProfile,
+    PushNotifications,
+    Help,
+    Faq,
+    ContactSupport,
+    NotificationHome,
   },
   stacks: {
     AuthStack: {
-      screens: ['Welcome', 'AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage', 'CreateNewWork'],
+      screens: ['Welcome', 'AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage', 'CreateNewWork', 'ExternalViewProfileWorker', 'Settings', 'SelectFiveCategory', 'EditProfile',
+        'PushNotifications', 'Help', 'Faq','ContactSupport','NotificationHome'
+      ],
       navigatorProps: {
         screenOptions: {
           headerShown: false,
@@ -46,7 +66,7 @@ export const navio = Navio.build({
       }
     },
     HomeStack: {
-      screens: ['HomePage', 'CreateNewWork'],
+      screens: ['HomePage', 'CreateNewWork', 'ExternalViewProfileWorker', 'Settings', 'SelectFiveCategory', 'EditProfile', 'PushNotifications', 'Help', 'Faq','ContactSupport','NotificationHome'],
       navigatorProps: {
         screenOptions: {
           headerShown: false,

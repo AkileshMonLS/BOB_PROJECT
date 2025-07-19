@@ -5,6 +5,10 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         paddingTop: (StatusBar.currentHeight || 0)
     },
+    subContainer: {
+        flex: 1,
+        justifyContent: 'space-between',
+    },
     buttonWrp: {
         display: 'flex',
         justifyContent: 'space-between',
