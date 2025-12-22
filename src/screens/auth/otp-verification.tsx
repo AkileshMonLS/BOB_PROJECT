@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView } from 'react-native';
 import { View, Text, Button } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
-
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
@@ -14,16 +14,18 @@ import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import { wp, hp } from '@app/constants/app-height-width';
+import { RootStackParamList } from '@app/types/navigation';
 
+type VerifyOTPScreenNavigationProp = StackNavigationProp<RootStackParamList, 'VerifyOTP'>;
 
-
-export const VerifyOTP: NavioScreen = observer(() => {
+export const VerifyOTP: React.FC = observer(() => {
   useAppearance(); // for Dark Mode
-  const { t, navio, api } = useServices();
+  const { t } = useServices();
+  const navigation = useNavigation<VerifyOTPScreenNavigationProp>();
+  
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-
 
   /**
    * Checks if the form is valid
@@ -59,7 +61,8 @@ export const VerifyOTP: NavioScreen = observer(() => {
       apiCaller.putData('', postData)
         .then((data) => {
           if (data.success) {
-            navio.push('MyProfile', { type: 'push' });
+            // Navigate to MyProfile screen
+            navigation.navigate('MyProfile', { type: 'push' });
           } else {
             setOtpError(data.message || "Something went wrong!.");
           }
@@ -82,8 +85,6 @@ export const VerifyOTP: NavioScreen = observer(() => {
     setOtp(code);
   };
 
-
-
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -92,7 +93,7 @@ export const VerifyOTP: NavioScreen = observer(() => {
     >
       <SafeAreaView style={styles.container}>
         <View>
-        <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Verifying OTP...' />
+          <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Verifying OTP...' />
           <Text style={styles.title}>Verification</Text>
           <Text style={[styles.title, { marginTop: 65, textTransform: 'none' }]}>Code enter</Text>
           <OTPInput
@@ -104,27 +105,26 @@ export const VerifyOTP: NavioScreen = observer(() => {
           <Text style={styles.infoText}>{t.do('please_enter_otp')}</Text>
         </View>
         <View style={styles.authButtonWrp}>
-        <Button label={t.do('cancel')}
-            onPress={() => navio.push('Welcome')}
-            labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
+          <Button 
+            label={t.do('cancel')}
+            onPress={() => navigation.navigate('Welcome')}
+            labelStyle={{ color: appColors.primary, fontWeight: '700', fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
             style={{ borderColor: appColors.primary, borderWidth: 1 }}
             backgroundColor={appColors.secondary}
           />
-          <Button label={t.do('proceed')}
+          <Button 
+            label={t.do('proceed')}
             disabled={otp.length < 4}
             onPress={onSubmit}
-            labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
+            labelStyle={{ color: appColors.secondary, fontWeight: '700', fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
-            // style={{ height: hp(4) }}
             avoidMinWidth
             backgroundColor={appColors.primary}
           />
-
         </View>
       </SafeAreaView>
     </KeyboardAvoidingView>
   );
 });
-

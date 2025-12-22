@@ -6,12 +6,17 @@ import { Image } from 'expo-image';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
 import { StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+type BottomTabScreenNavigationProp = StackNavigationProp<RootStackParamList>;
 
 export const BottomTab: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
+    const navigation = useNavigation<BottomTabScreenNavigationProp>();
 
     const [homeState, setHomeState] = useState(false);
 
@@ -21,11 +26,17 @@ export const BottomTab: React.FC<any> = observer(({ }) => {
 
     // Navigation Handler
     const handleProfileClick = () => {
-        navio.push('ExternalViewProfileWorker');
+        navigation.navigate('ExternalViewProfileWorker');
     }
+    
     const handleNotificationClick = () => {
-        navio.push('NotificationHome');
+        navigation.navigate('NotificationHome');
     }
+    
+    const handleCreateWorkClick = () => {
+        navigation.navigate('CreateNewWork');
+    }
+
     return (
         <View marginT-5>
             <ActionBar
@@ -52,13 +63,12 @@ export const BottomTab: React.FC<any> = observer(({ }) => {
                 visible={homeState}
                 button={{
                     iconSource: require('../../../assets/images/home-bottom-tab-icon/Plus.png'),
-                    onPress: () => navio.push('CreateNewWork'),
+                    onPress: () => handleCreateWorkClick(),
                     backgroundColor: 'transparent',
                 }}
                 bottomMargin={85}
                 hideBackgroundOverlay={true}
             />
-
         </View>
     );
 });

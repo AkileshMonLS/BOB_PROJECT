@@ -27,7 +27,7 @@ export const StepFour: React.FC<any> = ({
 }) => {
 
     useAppearance(); // for Dark Mode
-    const { t, navio } = useServices();
+    const { t } = useServices();
 
     const { width, height } = Dimensions.get('window'); // Window size
 

@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, TextInput, TouchableOpacity } from 'react-native';
 import { Button, Image, Text, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
 import { styles } from './style';
@@ -12,15 +13,14 @@ import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import * as ImagePicker from 'expo-image-picker';
+import { RootStackParamList } from '@app/types/navigation';
 
-export type Params = {
-  type?: 'push' | 'show';
-};
+type MyProfileScreenNavigationProp = StackNavigationProp<RootStackParamList, 'MyProfile'>;
 
-export const MyProfile: NavioScreen = observer(() => {
+export const MyProfile: React.FC = observer(() => {
   useAppearance(); // for Dark Mode
-  const { t, navio } = useServices();
-  const navigation = navio.useN();
+  const { t } = useServices();
+  const navigation = useNavigation<MyProfileScreenNavigationProp>();
 
   // State
   const [firstName, setFirstName] = useState("");
@@ -40,7 +40,8 @@ export const MyProfile: NavioScreen = observer(() => {
 
   // UI Methods
   const configureUI = () => {
-    navigation.setOptions({});
+    // Navigation options can be set using navigation.setOptions if needed
+    // navigation.setOptions({});
   };
 
   // Pick Avatar and Cover-photo
@@ -120,7 +121,11 @@ export const MyProfile: NavioScreen = observer(() => {
       
       const apiCaller = new ApiCaller('user/register/complete');
       apiCaller.patchData('', postData).then((data) => {
-        navio.stacks.setRoot('HomeStack');
+        // Reset navigation stack to HomePage
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'HomePage' }],
+        });
       }).catch((e) => {
         Toast.show({
           type: 'error',
@@ -136,8 +141,6 @@ export const MyProfile: NavioScreen = observer(() => {
   return (
     <SafeAreaView
       style={[styles.container, { paddingLeft: 0, paddingRight: 0, paddingTop: 0 }]}
-    // behavior={Platform.OS === 'ios' ? 'padding' : 'height'} // Adjust behavior based on platform
-    // keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0} // Adjust offset for iOS
     >
       <FullScreenLoader textColor={'#000'} isLoading={isSubmitting} loadingTxt='Registering...' />
       <View style={{ height: hp(25), backgroundColor: appColors.primary }}>
@@ -174,11 +177,9 @@ export const MyProfile: NavioScreen = observer(() => {
               value={firstName}
               onChangeText={(text) => { handleFirstNameChange(text) }}
               placeholderTextColor={appColors.primary}
-              // placeholderTextColor={appColors.lightGray}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              returnKeyType="next" // Show "next" on the keyboard
-            // onSubmitEditing={handleEmailSubmit}
+              keyboardType="default"
+              autoCapitalize="words"
+              returnKeyType="next"
             />
             {firstNameError ? <Text style={styles.error}>{firstNameError}</Text> : null}
             <TextInput
@@ -187,25 +188,26 @@ export const MyProfile: NavioScreen = observer(() => {
               value={lastName}
               onChangeText={(text) => { setLastName(text) }}
               placeholderTextColor={appColors.primary}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              returnKeyType="next" // Show "next" on the keyboard
-            // onSubmitEditing={handleEmailSubmit}
+              keyboardType="default"
+              autoCapitalize="words"
+              returnKeyType="done"
             />
           </View>
         </View>
         <View style={styles.authButtonWrp}>
-          <Button label={t.do('cancel')}
-            onPress={() => navio.push('Welcome')}
-            labelStyle={{ color: appColors.primary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
+          <Button 
+            label={t.do('cancel')}
+            onPress={() => navigation.navigate('Welcome')}
+            labelStyle={{ color: appColors.primary, fontWeight: '700', fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
             style={{ borderColor: appColors.primary, borderWidth: 1, height: hp(4) }}
             backgroundColor={appColors.secondary}
           />
-          <Button label={t.do('proceed')}
+          <Button 
+            label={t.do('proceed')}
             onPress={() => onSubmit()}
-            labelStyle={{ color: appColors.secondary, fontWeight: 700, fontSize: wp(3.5), lineHeight: wp(4) }}
+            labelStyle={{ color: appColors.secondary, fontWeight: '700', fontSize: wp(3.5), lineHeight: wp(4) }}
             size={Button.sizes.large}
             avoidMinWidth
             style={{ height: hp(4) }}
@@ -213,8 +215,6 @@ export const MyProfile: NavioScreen = observer(() => {
           />
         </View>
       </View>
-    </SafeAreaView >
+    </SafeAreaView>
   );
 });
-
-

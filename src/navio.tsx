@@ -1,9 +1,11 @@
-import { Navio } from 'rn-navio';
+import { createStackNavigator } from '@react-navigation/stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
 import { useAppearance } from '@app/utils/hooks';
 import {
   screenDefaultOptions,
   tabScreenDefaultOptions,
-  drawerScreenDefaultOptions,
+  getNavigationTheme,
 } from '@app/utils/designSystem';
 import { AuthLogin } from './screens/auth/login';
 import { Welcome } from './screens/welcome/index';
@@ -20,79 +22,109 @@ import { EditProfile } from './screens/large-profile-worker/edit-profile';
 import { PushNotifications } from './screens/large-profile-worker/push-notfications';
 import { Help } from './screens/large-profile-worker/help';
 import { Faq } from './screens/large-profile-worker/faq';
-import {ContactSupport} from './screens/large-profile-worker/contact-support';
-import {NotificationHome} from './screens/Notification/home';
+import { ContactSupport } from './screens/large-profile-worker/contact-support';
+import { NotificationHome } from './screens/Notification/home';
+import React from 'react';
 
-// NAVIO
-export const navio = Navio.build({
-  screens: {
-    Welcome,
-    AuthRegister,
-    RequestPhoneNumber,
-    VerifyOTP,
-    MyProfile,
-    // for auth flow
-    AuthLogin: {
-      component: AuthLogin,
-      options: {
+const Stack = createStackNavigator();
+const Tab = createBottomTabNavigator();
+
+// Auth Stack Navigator
+const AuthStack = () => (
+  <Stack.Navigator
+    screenOptions={{
+      headerShown: false,
+      statusBarTranslucent: true,
+      statusBarColor: 'transparent',
+      ...screenDefaultOptions,
+    }}
+  >
+    <Stack.Screen name="Welcome" component={Welcome} />
+    <Stack.Screen 
+      name="AuthLogin" 
+      component={AuthLogin}
+      options={{
         headerTitle: 'Login',
         statusBarTranslucent: true,
         statusBarColor: 'transparent'
-      }
-    },
-    HomePage,
-    CreateNewWork,
-    ExternalViewProfileWorker,
-    Settings,
-    SelectFiveCategory,
-    EditProfile,
-    PushNotifications,
-    Help,
-    Faq,
-    ContactSupport,
-    NotificationHome,
-  },
-  stacks: {
-    AuthStack: {
-      screens: ['Welcome', 'AuthLogin', 'AuthRegister', 'RequestPhoneNumber', 'VerifyOTP', 'MyProfile', 'HomePage', 'CreateNewWork', 'ExternalViewProfileWorker', 'Settings', 'SelectFiveCategory', 'EditProfile',
-        'PushNotifications', 'Help', 'Faq','ContactSupport','NotificationHome'
-      ],
-      navigatorProps: {
-        screenOptions: {
-          headerShown: false,
-          statusBarTranslucent: true,
-          statusBarColor: 'transparent'
-        }
-      }
-    },
-    HomeStack: {
-      screens: ['HomePage', 'CreateNewWork', 'ExternalViewProfileWorker', 'Settings', 'SelectFiveCategory', 'EditProfile', 'PushNotifications', 'Help', 'Faq','ContactSupport','NotificationHome'],
-      navigatorProps: {
-        screenOptions: {
-          headerShown: false,
-          statusBarTranslucent: true,
-          statusBarColor: 'transparent'
-        }
-      }
-    },
+      }}
+    />
+    <Stack.Screen name="AuthRegister" component={AuthRegister} />
+    <Stack.Screen name="RequestPhoneNumber" component={RequestPhoneNumber} />
+    <Stack.Screen name="VerifyOTP" component={VerifyOTP} />
+    <Stack.Screen name="MyProfile" component={MyProfile} />
+    <Stack.Screen name="HomePage" component={HomePage} />
+    <Stack.Screen name="CreateNewWork" component={CreateNewWork} />
+    <Stack.Screen name="ExternalViewProfileWorker" component={ExternalViewProfileWorker} />
+    <Stack.Screen name="Settings" component={Settings} />
+    <Stack.Screen name="SelectFiveCategory" component={SelectFiveCategory} />
+    <Stack.Screen name="EditProfile" component={EditProfile} />
+    <Stack.Screen name="PushNotifications" component={PushNotifications} />
+    <Stack.Screen name="Help" component={Help} />
+    <Stack.Screen name="Faq" component={Faq} />
+    <Stack.Screen name="ContactSupport" component={ContactSupport} />
+    <Stack.Screen name="NotificationHome" component={NotificationHome} />
+  </Stack.Navigator>
+);
 
-    // for auth flow
-    AuthFlow: ['AuthLogin'],
-  },
+// Home Stack Navigator
+const HomeStack = () => (
+  <Stack.Navigator
+    screenOptions={{
+      headerShown: false,
+      statusBarTranslucent: true,
+      statusBarColor: 'transparent',
+      ...screenDefaultOptions,
+    }}
+  >
+    <Stack.Screen name="HomePage" component={HomePage} />
+    <Stack.Screen name="CreateNewWork" component={CreateNewWork} />
+    <Stack.Screen name="ExternalViewProfileWorker" component={ExternalViewProfileWorker} />
+    <Stack.Screen name="Settings" component={Settings} />
+    <Stack.Screen name="SelectFiveCategory" component={SelectFiveCategory} />
+    <Stack.Screen name="EditProfile" component={EditProfile} />
+    <Stack.Screen name="PushNotifications" component={PushNotifications} />
+    <Stack.Screen name="Help" component={Help} />
+    <Stack.Screen name="Faq" component={Faq} />
+    <Stack.Screen name="ContactSupport" component={ContactSupport} />
+    <Stack.Screen name="NotificationHome" component={NotificationHome} />
+  </Stack.Navigator>
+);
 
-  hooks: [useAppearance],
-  defaultOptions: {
-    stacks: {
-      screen: screenDefaultOptions,
-    },
-    tabs: {
-      screen: tabScreenDefaultOptions,
-    },
-    drawers: {
-      screen: drawerScreenDefaultOptions,
-    },
-  },
+// Tab Navigator
+const AppTabs = () => (
+  <Tab.Navigator screenOptions={tabScreenDefaultOptions}>
+    <Tab.Screen name="Home" component={HomeStack} />
+    <Tab.Screen name="Profile" component={MyProfile} />
+    <Tab.Screen name="Notifications" component={NotificationHome} />
+    {/* Add more tabs as needed */}
+  </Tab.Navigator>
+);
+
+// Main Navigator Component
+export const AppNavigator = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
+  useAppearance();
+  
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      {isLoggedIn ? (
+        <Stack.Screen name="AppTabs" component={AppTabs} />
+      ) : (
+        <Stack.Screen name="AuthStack" component={AuthStack} />
+      )}
+    </Stack.Navigator>
+  );
+};
+
+// For backward compatibility
+export const getNavio = () => ({
+  App: ({ root }: { root: string }) => {
+    const isLoggedIn = root === 'tabs.AppTabs';
+    return <AppNavigator isLoggedIn={isLoggedIn} />;
+  }
 });
 
-export const getNavio = () => navio;
-export const NavioApp = navio.App;
+export const NavioApp = ({ root }: { root: string }) => {
+  const isLoggedIn = root === 'tabs.AppTabs';
+  return <AppNavigator isLoggedIn={isLoggedIn} />;
+};

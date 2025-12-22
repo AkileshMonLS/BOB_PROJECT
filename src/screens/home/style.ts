@@ -196,5 +196,9 @@ export const styles = StyleSheet.create({
     mapCalloutText: {
         color: appColors.deepGrey,
         fontSize: 12
-    }
+    },
+     ListEmpty: {
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
 });

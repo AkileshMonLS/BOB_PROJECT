@@ -3,7 +3,8 @@ import { KeyboardAvoidingView, Platform, SafeAreaView, TouchableOpacity } from '
 import { TextInput } from 'react-native-gesture-handler';
 import { View, Text } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { useStores } from '@app/stores';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
@@ -13,12 +14,18 @@ import ApiCaller from '@app/services/api/general';
 import Toast from 'react-native-toast-message';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import Entypo from '@expo/vector-icons/Entypo';
+import { RootStackParamList } from '@app/types/navigation';
 
-export const AuthLogin: NavioScreen = observer(() => {
+type AuthLoginScreenNavigationProp = StackNavigationProp<RootStackParamList, 'AuthLogin'>;
+type AuthLoginScreenRouteProp = RouteProp<RootStackParamList, 'AuthLogin'>;
+
+export const AuthLogin: React.FC = observer(() => {
   useAppearance(); // for Dark Mode
-  const { t, navio } = useServices();
+  const { t } = useServices();
   const { auth } = useStores();
-  const navigation = navio.useN();
+  const navigation = useNavigation<AuthLoginScreenNavigationProp>();
+  const route = useRoute<AuthLoginScreenRouteProp>();
+  
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -26,6 +33,7 @@ export const AuthLogin: NavioScreen = observer(() => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false); // Track login attempts
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
   // Create a ref for the password input
   const passwordInputRef = createRef<TextInput>();
 
@@ -33,8 +41,6 @@ export const AuthLogin: NavioScreen = observer(() => {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
   };
-
-
 
   // Update validation messages as the user types
   const handleEmailChange = (text: string) => {
@@ -127,9 +133,13 @@ export const AuthLogin: NavioScreen = observer(() => {
               language: user?.language
             });
             // if (user?.registrationCompleted) {
-              navio.stacks.setRoot('HomeStack');
+              // Replace the entire stack with HomeStack
+              navigation.reset({
+                index: 0,
+                routes: [{ name: 'HomePage' }],
+              });
             // } else {
-            //   navio.push('RequestPhoneNumber', { type: 'push' });
+            //   navigation.navigate('RequestPhoneNumber', { type: 'push' });
             // }
           } else {
             setEmailError(data.message || "Something went wrong!.");
@@ -147,6 +157,7 @@ export const AuthLogin: NavioScreen = observer(() => {
         .finally(() => setIsSubmitting(false))
     }
   };
+
   return (
     <KeyboardAvoidingView
       style={styles.container}

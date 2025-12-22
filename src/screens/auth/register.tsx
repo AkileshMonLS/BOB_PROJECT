@@ -2,7 +2,8 @@ import React, { createRef, useState } from 'react';
 import { TextInput, KeyboardAvoidingView, Platform, SafeAreaView } from 'react-native';
 import { View, Text, TouchableOpacity } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { SelectCountry } from 'react-native-element-dropdown';
 import Toast from 'react-native-toast-message';
 import { useStores } from '@app/stores';
@@ -16,13 +17,17 @@ import ApiCaller from '@app/services/api/general';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import Entypo from '@expo/vector-icons/Entypo';
 import { Image } from 'expo-image';
+import { RootStackParamList } from '@app/types/navigation';
 
-export const AuthRegister: NavioScreen = observer(() => {
+type AuthRegisterScreenNavigationProp = StackNavigationProp<RootStackParamList, 'AuthRegister'>;
+
+export const AuthRegister: React.FC = observer(() => {
   useAppearance();  // for Dark Mode
   const selectedLanguage = useAppearance().lang;
-  const { t, navio } = useServices();
-  const navigation = navio.useN();
+  const { t } = useServices();
+  const navigation = useNavigation<AuthRegisterScreenNavigationProp>();
   const { auth, ui } = useStores();
+  
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -30,17 +35,15 @@ export const AuthRegister: NavioScreen = observer(() => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false); // Track login attempts
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [language, setLanguage] = useState(selectedLanguage);
+  
   // Create a ref for the password input
   const passwordInputRef = createRef<TextInput>();
-
-  const [language, setLanguage] = useState(selectedLanguage);
 
   const validateEmail = (email: string) => {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
   };
-
-
 
   // Update validation messages as the user types
   const handleEmailChange = (text: string) => {
@@ -134,7 +137,8 @@ export const AuthRegister: NavioScreen = observer(() => {
               token: user?.token,
               language: user?.language
             });
-            navio.push('RequestPhoneNumber', { type: 'push' });
+            // Navigate to RequestPhoneNumber
+            navigation.navigate('RequestPhoneNumber', { type: 'push' });
           } else {
             setEmailError(data.message || "Something went wrong!.");
           }
@@ -151,7 +155,6 @@ export const AuthRegister: NavioScreen = observer(() => {
         .finally(() => setIsSubmitting(false))
     }
   };
-
 
   const languages = [
     { label: 'English', value: 'en', image: english },

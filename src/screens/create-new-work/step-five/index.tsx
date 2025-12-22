@@ -17,7 +17,7 @@ export const StepFive: React.FC<any> = ({
     onsubmit
 }) => {
     useAppearance(); // for Dark Mode
-    const { t, navio } = useServices();
+    const { t } = useServices();
 
     // Format time in the desired format
     const formatTime = (time: any) => {

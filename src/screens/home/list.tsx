@@ -2,94 +2,72 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Incubator, Text, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useNavigation } from '@react-navigation/native';
-import { NavioScreen } from 'rn-navio';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { services, useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
-import { randomStr } from '@app/utils/help';
 import { FlashList } from '@shopify/flash-list';
 import { Image } from 'expo-image';
 import formatRelative from 'date-fns/formatRelative';
-import subDays from 'date-fns/subDays';
-import ApiCaller from '@app/services/api/general';
+import { format } from 'date-fns';
 import { Alert, StatusBar, TextInput, TouchableOpacity } from 'react-native';
 import { appColors } from '@app/constants/colors';
 import { styles } from './style';
+import { RootStackParamList } from '@app/types/navigation';
 
-export const WorkList: React.FC<any> = observer(({ location, distance, setDistance, searchText, handleSearch, filterDialog, setFilterDialog }) => {
+type WorkListScreenNavigationProp = StackNavigationProp<RootStackParamList, 'HomePage'>;
+
+// Utility function to calculate distance in km
+const getDistanceFromLatLonInKm = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+  const R = 6371; // Earth radius in km
+  const dLat = (lat2 - lat1) * (Math.PI / 180);
+  const dLon = (lon2 - lon1) * (Math.PI / 180);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * (Math.PI / 180)) *
+    Math.cos(lat2 * (Math.PI / 180)) *
+    Math.sin(dLon / 2) *
+    Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+};
+
+export const WorkList: React.FC<any> = React.memo(observer(({ location, distance, setDistance, searchText, setSearchText, handleSearch, filterDialog, setFilterDialog, markersWorksWithinRadius }) => {
   useAppearance(); // for Dark Mode
 
-  const { navio, t } = useServices();
-  const navigation = navio.useN();
-
-  // State
-  const [nearMeList, setNearMeList] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const DATA: any[] = useMemo(
-    () =>
-      Array.from({ length: 10 }).map((v, ndx) => ({
-        key: `${ndx}`,
-        title: `Item ${ndx}`,
-        image: `https://picsum.photos/200?image=${ndx + 1}`,
-        description: randomStr(300),
-        pics: [
-          `https://picsum.photos/200?image=${ndx * 69}`,
-          `https://picsum.photos/200?image=${ndx * 99}`,
-        ],
-      })),
-    [],
-  );
+  const { t } = useServices();
+  const navigation = useNavigation<WorkListScreenNavigationProp>();
 
   // UI Methods
   const configureUI = () => {
-    navigation.setOptions({});
+    // Navigation options can be set using navigation.setOptions if needed
+    // navigation.setOptions({});
   };
-
-  /**
-   * Get the nearby work list
-   */
-  const getList = () => {
-    setIsLoading(true);
-
-    try {
-      const apiCaller = new ApiCaller('work/search/nearmelist');
-      apiCaller.getCustomList('', { query: '', limit: 10000, page: 1 }, {
-        "latitude": location?.latitude,
-        "longitude": location.longitude,
-        "selectedCategories": ["66f11ea3cb7fca88b3f289cf", "66f11edfcb7fca88b3f289d2"]
-      }).then((data) => {
-      })
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setIsLoading(false);
-    }
-  }
 
   // Methods
 
   // Start
   useEffect(() => {
     configureUI();
-    getList()
   }, []);
-
 
   return (
     <View flex bg-bgColor>
       <StatusBar backgroundColor={'#fff'} />
       <View style={[styles.searchBoxWrp]}>
         <View style={[styles.searchBox]}>
-          <Image
-            style={[styles.searchBoxIcon]}
-            source={require('../../../assets/images/search.png')}
-            contentFit="contain"
-            contentPosition={'center'}
-          />
+          <TouchableOpacity onPress={handleSearch}>
+            <Image
+              style={[styles.searchBoxIcon]}
+              source={require('../../../assets/images/search.png')}
+              contentFit="contain"
+              contentPosition={'center'}
+            />
+          </TouchableOpacity>
           <TextInput
             placeholder={'Search'}
             value={searchText}
-            onChangeText={(value) => handleSearch(value)}
+            onChangeText={(value) => setSearchText(value)}
+            onSubmitEditing={handleSearch}
             placeholderTextColor={appColors.lightGray}
             style={[styles.input]}
           />
@@ -124,25 +102,37 @@ export const WorkList: React.FC<any> = observer(({ location, distance, setDistan
       </View>
       <FlashList
         contentInsetAdjustmentBehavior="always"
-        data={DATA}
-        renderItem={({ item }) => <ListItem item={item} />}
+        data={markersWorksWithinRadius}
+        renderItem={({ item }) => <ListItem item={item} location={location} />}
         estimatedItemSize={300}
+        ListEmptyComponent={
+          <View style={[styles.ListEmpty]}>
+            <Text>No Data...</Text>
+          </View>
+        }
       />
     </View>
   );
-});
+}));
 
-const ListItem = ({ item }: { item: any }) => {
+const ListItem = ({ item, location }: { item: any, location: any }) => {
   useAppearance();
+
+  const workLat = item?.location?.coordinates[0];
+  const workLon = item?.location?.coordinates[1];
+
+  const distanceKm = workLat && workLon
+    ? getDistanceFromLatLonInKm(location?.latitude, location.longitude, workLat, workLon).toFixed(1)
+    : '--';
 
   return (
     <View style={[styles.listWrp]}>
       <View style={[styles.listOverlay]}>
         <View style={[styles.eachListItems]}>
           <Image
-            style={{ height: 14, width: 14 }}
+            style={{ height: 14, width: 14, tintColor: appColors.secondary }}
             contentFit="cover"
-            source={require('../../../assets/images/icons/Support.png')} />
+            source={{ uri: item?.selectedCategory?.[0]?.imagePath?.url }} />
         </View>
         <View style={[styles.eachListItems]}>
           <Image
@@ -156,24 +146,24 @@ const ListItem = ({ item }: { item: any }) => {
             style={{ height: 14, width: 14 }}
             contentFit="cover"
             source={require('../../../assets/images/icons/Clock.png')} />
-          <Text style={[styles.listItemText]}>09:30</Text>
+          <Text style={[styles.listItemText]}>{item?.dateTime ? format(new Date(item.dateTime), 'HH:mm') : '--:--'}</Text>
         </View>
         <View style={[styles.eachListItems]}>
           <Image
             style={{ height: 14, width: 14 }}
             contentFit="cover"
             source={require('../../../assets/images/icons/Location.png')} />
-          <Text style={[styles.listItemText]}>0,1 km</Text>
+          <Text style={[styles.listItemText]}>{distanceKm} km</Text>
         </View>
         <View style={[styles.eachListItems]}>
-          <Text style={[styles.listItemText]}>200€</Text>
+          <Text style={[styles.listItemText]}>{item?.budget}€</Text>
         </View>
         <View style={[styles.eachListItems]}>
           <Image
             style={{ height: 14, width: 14 }}
             contentFit="cover"
             source={require('../../../assets/images/icons/man.png')} />
-          <Text style={[styles.listItemText]}>1</Text>
+          <Text style={[styles.listItemText]}>{item?.personsRequired}</Text>
         </View>
       </View>
       <View style={[styles.listImgBox]}>
@@ -185,7 +175,7 @@ const ListItem = ({ item }: { item: any }) => {
         />
       </View>
       <View style={[styles.listBoxContent]}>
-        <Text style={[styles.listBoxText]}>Neues Waschbecken muss instaliert und anges chlossen werden.</Text>
+        <Text style={[styles.listBoxText]}>{item?.description}</Text>
       </View>
     </View>
   );
