@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, View } from 'react-native-ui-lib';
+import { Button, Text, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -10,17 +10,22 @@ import { StyleSheet } from 'react-native';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { appColors } from '@app/constants/colors';
 import { Image } from 'expo-image';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BottomTab } from '@app/screens/home/bottomTab';
 import { useStores } from '@app/stores';
 import { CategoryList } from '../create-new-work/category-list';
 import { styles } from './style';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type SelectCategoryNavigationProp = StackNavigationProp<RootStackParamList, 'SelectFiveCategory'>;
 
 export const SelectFiveCategory: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
+    const navigation = useNavigation<SelectCategoryNavigationProp>();
     const { auth, ui } = useStores();
 
     // State
@@ -28,7 +33,7 @@ export const SelectFiveCategory: React.FC<any> = observer(({ }) => {
 
     // Navigation Handler
     const handleBackClick = () => {
-        navio.push('Settings');
+        navigation.goBack();
     }
 
     return (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, View } from 'react-native-ui-lib';
+import { Button, Text, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -10,7 +10,12 @@ import { BottomTab } from '@app/screens/home/bottomTab';
 import { styles } from './style';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import { FlashList } from '@shopify/flash-list';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type PushNotificationsNavigationProp = StackNavigationProp<RootStackParamList, 'PushNotifications'>;
 
 // Render Notifications list
 const ListItem = ({ item }: { item: any; }) => {
@@ -41,7 +46,8 @@ const ListItem = ({ item }: { item: any; }) => {
 export const PushNotifications: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
+    const navigation = useNavigation<PushNotificationsNavigationProp>();
 
     // State
     const [notfications, setNotifications] = useState([{
@@ -57,7 +63,7 @@ export const PushNotifications: React.FC<any> = observer(({ }) => {
 
     // Navigation Handler
     const handleBackClick = () => {
-        navio.push('Settings');
+        navigation.goBack();
     }
 
     return (

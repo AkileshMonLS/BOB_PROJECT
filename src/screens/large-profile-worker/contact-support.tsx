@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, TextArea, View } from 'react-native-ui-lib';
+import { Button, Text, TextArea, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -7,14 +7,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { appColors } from '@app/constants/colors';
-import { TextInput, TouchableOpacity } from 'react-native-gesture-handler';
+import { TextInput } from 'react-native-gesture-handler';
 import { BottomTab } from '@app/screens/home/bottomTab';
 import { styles } from './style';
+
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type ContactSupportNavigationProp = StackNavigationProp<RootStackParamList, 'ContactSupport'>;
 
 export const ContactSupport: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
+    const navigation = useNavigation<ContactSupportNavigationProp>();
 
     // State
     const [email, setEmail] = useState('');
@@ -40,7 +48,7 @@ export const ContactSupport: React.FC<any> = observer(({ }) => {
 
     // Navigation Handlers
     const handleBackClick = () => {
-        navio.push('Settings');
+        navigation.goBack();
     }
 
     return (

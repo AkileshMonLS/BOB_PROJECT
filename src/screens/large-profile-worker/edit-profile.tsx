@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, View } from 'react-native-ui-lib';
+import { Button, Text, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -7,16 +7,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { appColors } from '@app/constants/colors';
 import { Image } from 'expo-image';
-import { TextInput, TouchableOpacity } from 'react-native-gesture-handler';
+import { TextInput } from 'react-native-gesture-handler';
 import { BottomTab } from '@app/screens/home/bottomTab';
 import { styles } from './style';
 import { FullScreenLoader } from '@app/components/loaders/full-screen-loader';
 import * as ImagePicker from 'expo-image-picker';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type EditProfileNavigationProp = StackNavigationProp<RootStackParamList, 'EditProfile'>;
 
 export const EditProfile: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
+    const navigation = useNavigation<EditProfileNavigationProp>();
 
     // State
     const [avatar, setAvatar] = useState<any>(null);
@@ -91,7 +98,7 @@ export const EditProfile: React.FC<any> = observer(({ }) => {
 
     // Navigation Handler
     const handleBackClick = () => {
-        navio.push('Settings');
+        navigation.goBack();
     }
 
     return (

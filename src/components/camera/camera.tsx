@@ -7,7 +7,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Alert, StyleSheet } from 'react-native';
 import { useServices } from '@app/services';
 import { hp, wp } from '@app/constants/app-height-width';
-import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
+import { TabView } from 'react-native-tab-view';
 import { Audio } from 'expo-av';
 import { appColors } from '@app/constants/colors';
 
@@ -118,36 +118,38 @@ export const Camera: React.FC<any> = ({ mediaImages, setMediaImages, mediaVideos
         setCameraStatus(false);
     }
 
-    const FirstRoute = () => (
-        <View></View>
-    );
+    // Dynamic renderScene
+    const renderScene = ({ route }: { route: { key: string } }) => {
+        switch (route.key) {
+            case 'first':
+                return <View></View>;
+            case 'second':
+                return <View></View>;
+            default:
+                return null;
+        }
+    };
 
-    const SecondRoute = () => (
-        <View></View>
-    );
-
-    const renderScene = SceneMap({
-        first: FirstRoute,
-        second: SecondRoute,
-    });
-
-    // Render TabBar
+    // Tab Bar
     const renderTabBar = (props: any) => {
+        const { navigationState, jumpTo } = props;
         return (
-            <TabBar  {...props}
-                indicatorStyle={{ display: 'none' }}
-                indicatorContainerStyle={{ backgroundColor: appColors.secondary }}
-                style={styles.tabBarStyle}
-                renderTabBarItem={(props) => {
-                    const { route, onPress, navigationState } = props;
-                    // Determine if the tab is focused
-                    const focused = navigationState.index === navigationState.routes.findIndex(r => r.key === route.key);
-                    return <TouchableOpacity
-                        style={[{ backgroundColor: focused ? appColors.primary : appColors.secondary }, styles.tabBarTouchOpacity]} onPress={onPress}>
-                        <Text style={[{ color: focused ? appColors.secondary : appColors.primary }, styles.tabBarTextStyle]}>{route.title}</Text>
-                    </TouchableOpacity>
-                }}
-            />
+            <View row style={{ borderRadius: 50, borderWidth: 1, borderColor: '#55986C', overflow: 'hidden', backgroundColor: appColors.secondary }}>
+                {navigationState.routes.map((route: any, i: number) => {
+                    const focused = navigationState.index === i;
+                    return (
+                        <TouchableOpacity
+                            key={route.key}
+                            onPress={() => jumpTo(route.key)}
+                            style={[{ backgroundColor: focused ? appColors.primary : appColors.secondary }, styles.tabBarTouchOpacity]}
+                        >
+                            <Text style={[{ color: focused ? appColors.secondary : appColors.primary }, styles.tabBarTextStyle]}>
+                                {route.title}
+                            </Text>
+                        </TouchableOpacity>
+                    );
+                })}
+            </View>
         );
     };
 

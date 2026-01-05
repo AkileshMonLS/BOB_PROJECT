@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, Text, View } from 'react-native';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
 import { CategoryList } from './category-list';
@@ -18,6 +17,12 @@ import { Camera } from '@app/components/camera/camera';
 import { StepThree } from './step-three';
 import { StepFour } from './step-four';
 import { StepFive } from './step-five';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type CreateNewWorkNavigationProp = StackNavigationProp<RootStackParamList, 'CreateNewWork'>;
 
 // Stepper style
 const customStyles = {
@@ -61,10 +66,11 @@ const renderStepIndicator = (params: any) => {
         }} />;
 };
 
-export const CreateNewWork: NavioScreen = observer(() => {
+export const CreateNewWork: React.FC = observer(() => {
     useAppearance(); // for Dark Mode
-    const { t, navio } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
+    const navigation = useNavigation<CreateNewWorkNavigationProp>();
+
     const [currentPosition, setCurrentPosition] = useState(0);
 
     const [workId, setWorkId] = useState(""); // WorkId
@@ -310,7 +316,7 @@ export const CreateNewWork: NavioScreen = observer(() => {
 
             apiCaller.patchData("", updateDataStepFinish).then((data) => {
                 if (data?.success) {
-                    navio.stacks.setRoot('HomeStack');
+                    navigation.reset({ index: 0, routes: [{ name: 'HomeStack' }] });
                 }
                 if (!data?.success) {
                     Toast.show({
@@ -339,7 +345,7 @@ export const CreateNewWork: NavioScreen = observer(() => {
     const handleCancel = () => {
         // step-1
         if (currentPosition === 0) {
-            navio.push('HomePage');
+            navigation.navigate('HomePage');
         }
 
         // step-2

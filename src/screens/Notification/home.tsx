@@ -1,23 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Dimensions, StatusBar, StyleSheet, TouchableOpacity, useWindowDimensions } from 'react-native';
-import { Text } from 'react-native-ui-lib';
+import { Text, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
-import { NavioScreen } from 'rn-navio';
 import { useServices } from '@app/services';
 import { useAppearance } from '@app/utils/hooks';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import { TabView } from 'react-native-tab-view';
 import { hp, wp } from '@app/constants/app-height-width';
 import { appColors } from '@app/constants/colors';
 import { BottomTab } from '../home/bottomTab';
 import { MyOrders } from './myOrders';
 import { MyJobs } from './myJobs';
 
-export const NotificationHome: NavioScreen = observer(() => {
+export const NotificationHome: React.FC = observer(() => {
     useAppearance(); // for Dark Mode
 
-    const { t, navio } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
 
     const { width, height } = Dimensions.get('window'); // Window size
 
@@ -30,7 +28,6 @@ export const NotificationHome: NavioScreen = observer(() => {
 
     // UI Methods
     const configureUI = () => {
-        navigation.setOptions({});
     };
 
     // Start
@@ -38,63 +35,57 @@ export const NotificationHome: NavioScreen = observer(() => {
         configureUI();
     }, []);
 
-    // Components
-    const FirstRoute = () => (
-        <MyOrders />
-    );
-
-    const SecondRoute = () => (
-        <MyJobs />
-    );
-
-    const renderScene = SceneMap({
-        first: FirstRoute,
-        second: SecondRoute,
-    });
+    // Dynamic renderScene
+    const renderScene = ({ route }: { route: { key: string } }) => {
+        switch (route.key) {
+            case 'first':
+                return <MyOrders />;
+            case 'second':
+                return <MyJobs />;
+            default:
+                return null;
+        }
+    };
 
     // Window Dimension
     const layout = useWindowDimensions();
 
-    // Render Tabs
+    // Tab Bar
     const renderTabBar = (props: any) => {
+        const { navigationState, jumpTo } = props;
         return (
-            <TabBar  {...props}
-                indicatorStyle={{ display: 'none' }}
-                indicatorContainerStyle={{ backgroundColor: '#fff' }}
-                style={{
-                    borderRadius: 50,
-                    borderWidth: 1,
-                    borderColor: '#55986C',
-                    overflow: 'hidden',
-                    shadowColor: 'transparent',
-                    marginBottom: 10
-                }}
-                renderTabBarItem={(props) => {
-                    const { route, onPress, navigationState } = props;
-                    // Determine if the tab is focused
-                    const focused = navigationState.index === navigationState.routes.findIndex(r => r.key === route.key);
-                    return <TouchableOpacity
-                        style={{
-                            padding: 5,
-                            width: wp(49),
-                            borderRadius: 50,
-                            overflow: 'visible',
-                            backgroundColor: focused ? '#55986C' : '#fff'
-                        }} onPress={onPress}>
-                        <Text style={{
-                            color: focused ? '#FFF' : '#55986C',
-                            fontSize: hp(1.5),
-                            lineHeight: 25,
-                            paddingTop: 5,
-                            paddingBottom: 5,
-                            width: wp(43.7),
-                            fontWeight: '700',
-                            textAlign: 'center',
-                            textTransform: 'uppercase',
-                        }}>{route.title}</Text>
-                    </TouchableOpacity>
-                }}
-            />
+            <View row style={{ borderRadius: 50, borderWidth: 1, borderColor: '#55986C', overflow: 'hidden', backgroundColor: appColors.secondary }}>
+                {navigationState.routes.map((route: any, i: number) => {
+                    const focused = navigationState.index === i;
+                    return (
+                        <TouchableOpacity
+                            key={route.key}
+                            onPress={() => jumpTo(route.key)}
+                            style={{
+                                padding: 5,
+                                width: wp(49),
+                                borderRadius: 50,
+                                overflow: 'visible',
+                                backgroundColor: focused ? '#55986C' : '#fff'
+                            }}
+                        >
+                            <Text style={{
+                                color: focused ? '#FFF' : '#55986C',
+                                fontSize: hp(1.5),
+                                lineHeight: 25,
+                                paddingTop: 5,
+                                paddingBottom: 5,
+                                width: wp(43.7),
+                                fontWeight: '700',
+                                textAlign: 'center',
+                                textTransform: 'uppercase',
+                            }}>
+                                {route.title}
+                            </Text>
+                        </TouchableOpacity>
+                    );
+                })}
+            </View>
         );
     };
 

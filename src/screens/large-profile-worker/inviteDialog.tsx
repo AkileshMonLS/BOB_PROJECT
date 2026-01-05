@@ -14,7 +14,7 @@ interface InviteDialogProps {
 export const InviteDialog: React.FC<InviteDialogProps> = observer(({ inviteDialog = false, setInviteDialog = () => { } }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
 
     return (
         <Dialog

@@ -14,8 +14,7 @@ import { AntDesign } from '@expo/vector-icons';
 export const MyJobs: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
 
     // State
 
@@ -36,7 +35,6 @@ export const MyJobs: React.FC<any> = observer(({ }) => {
 
     // UI Methods
     const configureUI = () => {
-        navigation.setOptions({});
     };
 
     // Methods

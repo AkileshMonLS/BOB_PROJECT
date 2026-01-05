@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, View } from 'react-native-ui-lib';
+import { Button, Text, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -7,12 +7,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { appColors } from '@app/constants/colors';
-import { TextInput, TouchableOpacity } from 'react-native-gesture-handler';
+import { TextInput } from 'react-native-gesture-handler';
 import { BottomTab } from '@app/screens/home/bottomTab';
 import { useStores } from '@app/stores';
 import { styles } from './style';
 import { FlashList } from '@shopify/flash-list';
 import { Image } from 'expo-image';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type HelpNavigationProp = StackNavigationProp<RootStackParamList, 'Help'>;
 
 // Render Questions list
 const ListItem = ({ item, handleFaqClick }: { item: any; handleFaqClick: any }) => {
@@ -30,8 +36,8 @@ const ListItem = ({ item, handleFaqClick }: { item: any; handleFaqClick: any }) 
 export const Help: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
+    const navigation = useNavigation<HelpNavigationProp>();
     const { auth, ui } = useStores();
 
     // State
@@ -71,11 +77,11 @@ export const Help: React.FC<any> = observer(({ }) => {
 
     // Navigation Handlers
     const handleBackClick = () => {
-        navio.push('Settings');
+        navigation.navigate('Settings');
     }
 
     const handleFaqClick = (question: any) => {
-        navio.push('Faq', { name: question?.name || '' });
+        navigation.navigate('Faq', { name: question?.name || '' });
     }
 
     return (

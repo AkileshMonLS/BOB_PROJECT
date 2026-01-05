@@ -14,7 +14,7 @@ interface UpdateDialogProps {
 export const UpgradeDialog: React.FC<UpdateDialogProps> = observer(({ upgradeDialog = false, setUpgradeDialog = () => { } }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
 
     return (
         <Dialog

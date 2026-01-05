@@ -243,7 +243,7 @@ export const HomePage: React.FC = observer(() => {
     const renderTabBar = (props: any) => {
         const { navigationState, jumpTo } = props;
         return (
-            <View row style={{ borderRadius: 50, borderWidth: 1, borderColor: '#55986C', overflow: 'hidden' }}>
+            <View row style={{ borderRadius: 50, borderWidth: 1, borderColor: '#55986C', overflow: 'hidden', backgroundColor: appColors.secondary }}>
                 {navigationState.routes.map((route: any, i: number) => {
                     const focused = navigationState.index === i;
                     return (

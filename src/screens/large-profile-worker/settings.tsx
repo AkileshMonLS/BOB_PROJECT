@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Text, View } from 'react-native-ui-lib';
+import { Button, Text, TouchableOpacity, View } from 'react-native-ui-lib';
 import { observer } from 'mobx-react';
 import { useAppearance } from '@app/utils/hooks';
 import { useServices } from '@app/services';
@@ -8,7 +8,6 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { appColors } from '@app/constants/colors';
 import { Image } from 'expo-image';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BottomTab } from '@app/screens/home/bottomTab';
 import { SelectCountry } from 'react-native-element-dropdown';
 import { useStores } from '@app/stores';
@@ -17,12 +16,18 @@ import { TwentyFourHoursDialog } from './24-hours-Dialog-Box';
 import { UpgradeDialog } from './upgradeDialog';
 import { InviteDialog } from './inviteDialog';
 import { FeedBackDialog } from './feedbackDialog';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
+
+/* ---------------- Navigation Type ---------------- */
+type SettingsNavigationProp = StackNavigationProp<RootStackParamList, 'Settings'>;
 
 export const Settings: React.FC<any> = observer(({ }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
+    const navigation = useNavigation<SettingsNavigationProp>();
     const { auth, ui } = useStores();
     const selectedLanguage = useAppearance().lang;
 
@@ -41,22 +46,26 @@ export const Settings: React.FC<any> = observer(({ }) => {
         { label: 'German', value: 'de', image: require('../../../assets/images/german.png') },
     ];
 
-    // Navigation Handler
-    const KategorienAuswahlenClick = () => {
-        navio.push('SelectFiveCategory');
-    }
+    /* ---------------- Navigation Handlers ---------------- */
     const handleBackClick = () => {
-        navio.push('ExternalViewProfileWorker');
-    }
+        navigation.navigate('ExternalViewProfileWorker');
+    };
+
     const handleEditIconClick = () => {
-        navio.push('EditProfile');
-    }
+        navigation.navigate('EditProfile');
+    };
+
     const handlePushNotificationsClick = () => {
-        navio.push('PushNotifications');
-    }
+        navigation.navigate('PushNotifications');
+    };
+
     const handleHelpClick = () => {
-        navio.push('Help');
-    }
+        navigation.navigate('Help');
+    };
+
+    const KategorienAuswahlenClick = () => {
+        navigation.navigate('SelectFiveCategory');
+    };
 
     return (
         <SafeAreaView style={styles.container}>

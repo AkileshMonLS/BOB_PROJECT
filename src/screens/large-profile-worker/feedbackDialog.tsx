@@ -6,20 +6,28 @@ import { useServices } from '@app/services';
 import { styles } from './style';
 import { Image } from 'expo-image';
 import { appColors } from '@app/constants/colors';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '@app/types/navigation';
 
 interface InviteDialogProps {
     feedBackDialog: boolean;
     setFeedBackDialog: (value: boolean) => void;
 }
 
+/* ---------------- Navigation Type ---------------- */
+type FeedBackNavigationProp = StackNavigationProp<RootStackParamList, 'Settings'>;
+
 export const FeedBackDialog: React.FC<InviteDialogProps> = observer(({ feedBackDialog = false, setFeedBackDialog = () => { } }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
+    const { t } = useServices();
+    const navigation = useNavigation<FeedBackNavigationProp>();
 
     // Navogation Handlers
     const handleContactSupportClick = () => {
-        navio.push('ContactSupport');
+        setFeedBackDialog(false);
+        navigation.navigate('ContactSupport');
     }
 
     return (

@@ -14,8 +14,7 @@ interface TwentyFourHoursDialogProps {
 export const TwentyFourHoursDialog: React.FC<TwentyFourHoursDialogProps> = observer(({ twentyFourHoursDialog = false, setTwentyFourHoursDialog = () => { } }) => {
     useAppearance(); // for Dark Mode
 
-    const { navio, t } = useServices();
-    const navigation = navio.useN();
+    const { t } = useServices();
 
     return (
         <Dialog
